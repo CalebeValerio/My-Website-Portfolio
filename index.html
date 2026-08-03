@@ -1,439 +1,945 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caleve Valerio | Data Analyst & Analytics Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-card: #334155;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calebe Ferreira | Data & Problem Solver</title>
+    
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js para os Dashboards Interativos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-      scroll-behavior: smooth;
-    }
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: rgba(20, 27, 45, 0.6);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #ff0844;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(11, 15, 25, 0.7);
+        }
 
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    /* Navbar */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-    nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1.2rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        /* BACKGROUND ANIMADO (Canvas) */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111827 0%, #0b0f19 100%);
+        }
 
-    .logo {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--text-main);
-      text-decoration: none;
-    }
+        /* NAVEGAÇÃO */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
 
-    .logo span {
-      color: var(--accent);
-    }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(90deg, #fff, var(--primary), var(--secondary), #fff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-text 4s infinite linear;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
+        .logo:hover {
+            transform: scale(1.05);
+        }
 
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
+        @keyframes gradient-text {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
 
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
 
-    /* Hero Section */
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 2rem;
-      margin-top: 4rem;
-    }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
 
-    .hero-content {
-      max-width: 800px;
-    }
+        .nav-links a:hover { color: var(--primary); }
 
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
+        /* Botão Idioma Interativo */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+        }
+        
+        .lang-switch:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
 
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
+        .lang-switch span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            opacity: 0.4;
+            transition: all 0.3s;
+        }
 
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
+        .lang-switch span.active {
+            opacity: 1;
+            color: var(--primary);
+            text-shadow: 0 0 8px rgba(0,242,254,0.6);
+        }
 
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #0f172a;
-      padding: 0.8rem 1.8rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.3s, transform 0.2s;
-    }
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+        }
 
-    .btn:hover {
-      background: var(--accent-hover);
-      color: #fff;
-      transform: translateY(-2px);
-    }
+        .badge-container {
+            position: relative;
+            margin-bottom: 2rem;
+            cursor: default;
+        }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--bg-card);
-      margin-left: 1rem;
-    }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
 
-    .btn-outline:hover {
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
+        .badge-container:hover .badge {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+            background: rgba(0, 242, 254, 0.2);
+            color: #fff;
+        }
 
-    /* Sections Shared */
-    section {
-      padding: 6rem 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+        .badge-tooltip {
+            position: absolute;
+            bottom: 150%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            white-space: nowrap;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
 
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
+        .badge-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: var(--secondary) transparent transparent transparent;
+        }
 
-    .section-subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      margin-bottom: 4rem;
-    }
+        .badge-container:hover .badge-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
 
-    /* About Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      background: var(--bg-secondary);
-      padding: 3rem;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 1000px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
 
-    .about-text h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .about-text p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 3.5rem;
+            line-height: 1.8;
+        }
 
-    .about-highlights {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
+        .btn-group {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
-    .highlight-box {
-      background: var(--bg-primary);
-      padding: 1.5rem;
-      border-radius: 10px;
-      border-left: 4px solid var(--accent);
-    }
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            z-index: 1;
+        }
 
-    .highlight-box h4 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
 
-    .highlight-box p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
+        .btn:hover::before { left: 0; }
 
-    /* Skills Section */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+        }
 
-    .skill-card {
-      background: var(--bg-secondary);
-      padding: 2rem;
-      border-radius: 12px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: transform 0.3s;
-    }
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.6);
+        }
 
-    .skill-card:hover {
-      transform: translateY(-5px);
-    }
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+        }
 
-    .skill-card i {
-      font-size: 2.5rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
+        .btn-secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+            background: rgba(0, 242, 254, 0.1);
+        }
 
-    .skill-card h4 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
+        /* SEÇÕES GERAIS */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
 
-    .skill-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
 
-    /* Contact Section */
-    .contact-container {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--bg-secondary);
-      padding: 3rem;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
+        .section-header h2 {
+            font-size: 3rem;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
+        /* SOBRE MIM (Cards 3D) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
 
-    input, textarea {
-      width: 100%;
-      padding: 1rem;
-      background: var(--bg-primary);
-      border: 1px solid var(--bg-card);
-      border-radius: 8px;
-      color: var(--text-main);
-      font-size: 1rem;
-    }
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
 
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(to right, var(--primary), #a855f7);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
 
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0,242,254,0.1) inset;
+        }
 
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
+        .card:hover::before { transform: scaleX(1); }
 
-    .social-links a {
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      transition: color 0.3s;
-    }
+        .card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+        }
 
-    .social-links a:hover {
-      color: var(--accent);
-    }
+        .card:hover i { transform: scale(1.2) rotate(10deg); }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 3rem 2rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
 
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.3rem; }
-      .about-grid { grid-template-columns: 1fr; padding: 1.5rem; }
-      .nav-links { display: none; }
-      .btn-outline { margin-left: 0; margin-top: 1rem; display: inline-block; }
-    }
-  </style>
+        .card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Destaque Google Course */
+        .google-card {
+            grid-column: 1 / -1; 
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            background: linear-gradient(135deg, rgba(20,27,45,0.9), rgba(0, 242, 254, 0.15));
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+        }
+
+        .google-logo {
+            width: 100px; height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            flex-shrink: 0;
+            font-size: 3rem;
+            transition: transform 0.5s;
+        }
+
+        .google-logo i { margin: 0; filter: none; }
+        .google-card:hover .google-logo { transform: rotate(360deg); }
+
+        /* DASHBOARDS INTERATIVOS */
+        .dashboard-container {
+            margin-top: 2rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .live-badge {
+            background: rgba(0,242,254,0.1); 
+            padding: 5px 15px; 
+            border-radius: 20px; 
+            border: 1px solid var(--primary); 
+            color: var(--primary); 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .live-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 242, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .chart-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .chart-box:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(0,242,254,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .chart-box canvas { width: 100% !important; max-height: 300px; }
+
+        /* FERRAMENTAS TÉCNICAS */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .tool-item {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            width: 180px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-item i, .tool-item svg {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            transition: all 0.4s;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+        }
+
+        .tool-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.15);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .tool-item:hover .fa-python { color: #3776AB; }
+        .tool-item:hover .fa-database { color: #F29111; }
+        .tool-item:hover .fa-file-excel { color: #217346; }
+        .tool-item:hover .fa-chart-simple { color: #F2C811; } /* PowerBI */
+        .tool-item:hover .fa-chart-pie { color: #4285F4; } /* Looker */
+
+        .tool-item span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* CONTATO */
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border-radius: 24px;
+            padding: 4rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .contact-wrapper p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .contact-form textarea { height: 150px; resize: vertical; }
+
+        @media (max-width: 900px) {
+            header { padding: 1rem; }
+            .nav-links { display: none; }
+            .google-card { flex-direction: column; text-align: center; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 2rem; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Header / Navegação -->
-  <header>
-    <nav>
-      <a href="#" class="logo">Caleve<span>.Data</span></a>
-      <ul class="nav-links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- Fundo Animado -->
+    <canvas id="particle-canvas"></canvas>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <span class="badge">Disponível para Oportunidades</span>
-      <h1>Analista de Dados & Analytics Engineer em Formação</h1>
-      <p>Transformando complexidade e dados brutos em decisões estratégicas. Foco em Python, pensamento analítico e vivência internacional.</p>
-      <div>
-        <a href="#habilidades" class="btn">Ver Habilidades</a>
-        <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sobre Mim -->
-  <section id="sobre">
-    <h2 class="section-title">Sobre Mim</h2>
-    <p class="section-subtitle">Trajetória orientada à lógica, resolução de problemas e comunicação global.</p>
-    
-    <div class="about-grid">
-      <div class="about-text">
-        <h3>Foco em Dados e Solução de Problemas</h3>
-        <p>Sou movido por lógica, disciplina e busca contínua por eficiência. Minha dedicação atual é 100% orientada para o ecossistema de Dados, unindo programação e análise para construir pipelines eficientes e extrair insights valiosos.</p>
-        <p>Com um histórico de estudos intensivos, trago uma mentalidade prática de resolução de problemas — focada em entregar soluções limpas e bem estruturadas.</p>
-      </div>
-
-      <div class="about-highlights">
-        <div class="highlight-box">
-          <h4><i class="fa-solid fa-globe"></i> Inglês Fluente & Vivência Internacional</h4>
-          <p>Experiência prática morando em outros países (Europa), o que me proporcionou inglês fluente com forte comunicação multicultural, rápida adaptabilidade e facilidade para atuar em equipes globais.</p>
+    <!-- Cabeçalho -->
+    <header>
+        <a href="#" class="logo">Calebe Ferreira</a>
+        <ul class="nav-links">
+            <li><a href="#hero" data-i18n="nav_home">Início</a></li>
+            <li><a href="#about" data-i18n="nav_about">Trajetória</a></li>
+            <li><a href="#dashboards-section" data-i18n="nav_dashboards">Insights</a></li>
+            <li><a href="#tools" data-i18n="nav_tools">Ferramentas</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contato</a></li>
+        </ul>
+        <div class="lang-switch" onclick="toggleLanguage()">
+            <span id="lang-pt" class="active">PT</span>
+            <span style="opacity: 0.5;">|</span>
+            <span id="lang-en">EN</span>
         </div>
-        <div class="highlight-box">
-          <h4><i class="fa-brands fa-python"></i> 100% Focado em Python</h4>
-          <p>Aprofundamento diário e prático em desenvolvimento de scripts, tratamento de dados, automação e lógica algorítmica.</p>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="badge-container">
+            <span class="badge" data-i18n="badge_title">Disponível para Estágio • Júnior • Entry Level</span>
+            <span class="badge-tooltip" data-i18n="badge_hover">Pronto para investigar gargalos e gerar impacto real no seu time!</span>
         </div>
-      </div>
-    </div>
-  </section>
+        
+        <h1 data-i18n="hero_title">Especialista em Dados & <br><span>Problem Solver</span></h1>
+        
+        <p data-i18n="hero_desc">Não me limito a usar ferramentas prontas. Aplico pensamento crítico, raciocínio lógico avançado e inteligência de dados para investigar problemas estruturais de negócios e entregar soluções eficientes que geram valor real para a empresa.</p>
+        
+        <div class="btn-group">
+            <a href="#about" class="btn btn-primary">
+                <span data-i18n="btn_about">Conheça minha trajetória</span>
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+                <span data-i18n="btn_contact">Entrar em Contato</span>
+                <i class="fa-regular fa-paper-plane"></i>
+            </a>
+        </div>
+    </section>
 
-  <!-- Habilidades -->
-  <section id="habilidades">
-    <h2 class="section-title">Minhas Habilidades</h2>
-    <p class="section-subtitle">O que trago para a mesa em tecnologia, dados e comunicação.</p>
+    <!-- Trajetória & Vivência -->
+    <section id="about">
+        <div class="section-header">
+            <h2 data-i18n="about_title">Vivência & Resiliência</h2>
+            <p data-i18n="about_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">Experiências que forjaram minha comunicação, adaptação e lógica.</p>
+        </div>
 
-    <div class="skills-grid">
-      <div class="skill-card">
-        <i class="fa-brands fa-python"></i>
-        <h4>Python para Dados</h4>
-        <p>Automação de rotinas, manipulação de dados, scripts analíticos e raciocínio lógico avançado.</p>
-      </div>
-      <div class="skill-card">
-        <i class="fa-solid fa-database"></i>
-        <h4>SQL & Modelagem</h4>
-        <p>Consulta, extração e transformação de dados estruturados para responder perguntas de negócio.</p>
-      </div>
-      <div class="skill-card">
-        <i class="fa-solid fa-language"></i>
-        <h4>Inglês Fluente</h4>
-        <p>Vivência e residência no exterior garantindo comunicação clara e natural para leitura, escrita e reuniões em inglês.</p>
-      </div>
-      <div class="skill-card">
-        <i class="fa-solid fa-lightbulb"></i>
-        <h4>Lógica de Programação</h4>
-        <p>Forte base algorítmica, foco em performance e facilidade na resolução de problemas complexos.</p>
-      </div>
-    </div>
-  </section>
+        <div class="about-grid">
+            <!-- Card Google -->
+            <div class="card google-card">
+                <div class="google-logo">
+                    <i class="fa-brands fa-google" style="color: #4285F4; background: conic-gradient(from 180deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+                <div>
+                    <h3 data-i18n="card_google_title">Google Data Analytics Professional</h3>
+                    <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem; letter-spacing: 1px;" data-i18n="card_google_status">CERTIFICAÇÃO OFICIAL - EM FORMAÇÃO</strong>
+                    <p data-i18n="card_google_desc">Imersão prática guiada pelo Google em limpeza de dados, análise estruturada e uso da inteligência de dados para orientar decisões estratégicas de negócios complexos.</p>
+                </div>
+            </div>
 
-  <!-- Contato -->
-  <section id="contato">
-    <h2 class="section-title">Vamos Conversar?</h2>
-    <p class="section-subtitle">Me envie uma mensagem por e-mail ou conecte-se nas redes sociais.</p>
+            <!-- Card Reino Unido / PT -->
+            <div class="card">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3 data-i18n="card_uk_title">Reino Unido & Portugal</h3>
+                <p data-i18n="card_uk_desc">Vivência internacional sólida. Estudei desenvolvimento de jogos na faculdade na Inglaterra, onde me destaquei academicamente, desenvolvi inglês fluente e excelente adaptabilidade multicultural.</p>
+            </div>
 
-    <div class="contact-container">
-      <!-- Dica: Para fazer o formulário enviar de verdade sem programar backend, basta cadastrar no Formspree.io e colocar o link em action="" -->
-      <form action="https://formspree.io/f/SEU-CODIGO-AQUI" method="POST">
-        <input type="text" name="name" placeholder="Seu Nome" required>
-        <input type="email" name="email" placeholder="Seu E-mail" required>
-        <textarea name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
-        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Enviar Mensagem</button>
-      </form>
+            <!-- Card Maratona -->
+            <div class="card">
+                <i class="fa-solid fa-trophy"></i>
+                <h3 data-i18n="card_marathon_title">Competição & Alta Performance</h3>
+                <p data-i18n="card_marathon_desc">Participei de uma maratona altamente competitiva alcançando o 12º lugar. Essa experiência lapidou minha resiliência, trabalho sob pressão e raciocínio lógico rápido para solucionar problemas em tempo recorde.</p>
+            </div>
+        </div>
+    </section>
 
-      <div class="social-links">
-        <a href="https://linkedin.com/in/seu-perfil" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/seu-usuario" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="mailto:seuemail@email.com" title="E-mail"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-    </div>
-  </section>
+    <!-- Dashboards Interativos -->
+    <section id="dashboards-section">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h2 data-i18n="dash_title">Insights & Relatórios</h2>
+            <p data-i18n="dash_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">Passe o mouse pelos gráficos para interagir com os dados.</p>
+        </div>
 
-  <!-- Rodapé -->
-  <footer>
-    <p>&copy; 2026 Caleve Valerio. Todos os direitos reservados.</p>
-  </footer>
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h3 style="font-family: 'Space Grotesk';">Business Performance Overview</h3>
+                <span class="live-badge" data-i18n="dash_live">LIVE DATA SIMULATION</span>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-box">
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Ferramentas -->
+    <section id="tools">
+        <div class="section-header">
+            <h2 data-i18n="tools_title">Minhas Ferramentas Técnicas</h2>
+            <p data-i18n="tools_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">O arsenal que utilizo para investigar, modelar e apresentar soluções.</p>
+        </div>
+
+        <div class="tools-grid">
+            <div class="tool-item">
+                <i class="fa-brands fa-python"></i>
+                <span>Python</span>
+            </div>
+            <div class="tool-item">
+                <i class="fa-solid fa-database"></i>
+                <span>SQL</span>
+            </div>
+            <div class="tool-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Power BI</span>
+            </div>
+            <div class="tool-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Looker Studio</span>
+            </div>
+            <div class="tool-item">
+                <i class="fa-solid fa-file-excel"></i>
+                <span>Excel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contact">
+        <div class="contact-wrapper">
+            <h2 style="font-size: 2.5rem; font-family: 'Space Grotesk'; margin-bottom: 1rem; color: #fff;" data-i18n="contact_title">Vamos Conversar?</h2>
+            <p data-i18n="contact_desc">Preencha o formulário abaixo e a mensagem cairá diretamente no meu e-mail principal.</p>
+            
+            <!-- Usando FormSubmit apontando para o seu e-mail real -->
+            <form class="contact-form" action="https://formsubmit.co/calebeferreira00111@gmail.com" method="POST">
+                <!-- Desativa o captcha do formsubmit para melhorar a experiência -->
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="https://seusite.com/obrigado.html"> <!-- Opcional: Redirecionamento -->
+                
+                <input type="text" name="name" placeholder="Seu Nome / Empresa" required>
+                <input type="email" name="email" placeholder="Seu E-mail" required>
+                <textarea name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <span data-i18n="btn_send">Enviar Mensagem</span> <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // 1. BACKGROUND ANIMADO (Rede de Dados)
+        // ==========================================
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.speedY = (Math.random() - 0.5) * 1.5;
+                this.color = '#00f2fe';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if(this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if(this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 15000;
+            for(let i = 0; i < numberOfParticles; i++){
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for(let a = 0; a < particlesArray.length; a++){
+                for(let b = a; b < particlesArray.length; b++){
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) 
+                                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width/7) * (canvas.height/7)){
+                        let opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${opacityValue * 0.2})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i = 0; i < particlesArray.length; i++){
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        // Inicializa o fundo após carregamento
+        window.onload = () => {
+            initParticles();
+            animateParticles();
+            initCharts();
+        };
+
+        // ==========================================
+        // 2. SISTEMA DE TRADUÇÃO (PT / EN)
+        // ==========================================
+        const translations = {
+            pt: {
+                nav_home: "Início", nav_about: "Trajetória", nav_dashboards: "Insights", nav_tools: "Ferramentas", nav_contact: "Contato",
+                badge_title: "Disponível para Estágio • Júnior • Entry Level",
+                badge_hover: "Pronto para investigar gargalos e gerar impacto real no seu time!",
+                hero_title: "Especialista em Dados & <br><span>Problem Solver</span>",
+                hero_desc: "Não me limito a usar ferramentas prontas. Aplico pensamento crítico, raciocínio lógico avançado e inteligência de dados para investigar problemas estruturais de negócios e entregar soluções eficientes que geram valor real para a empresa.",
+                btn_about: "Conheça minha trajetória", btn_contact: "Entrar em Contato",
+                about_title: "Vivência & Resiliência", about_subtitle: "Experiências que forjaram minha comunicação, adaptação e lógica.",
+                card_google_title: "Google Data Analytics Professional", card_google_status: "CERTIFICAÇÃO OFICIAL - EM FORMAÇÃO",
+                card_google_desc: "Imersão prática guiada pelo Google em limpeza de dados, análise estruturada e uso da inteligência de dados para orientar decisões estratégicas de negócios complexos.",
+                card_uk_title: "Reino Unido & Portugal", 
+                card_uk_desc: "Vivência internacional sólida. Estudei desenvolvimento de jogos na faculdade na Inglaterra, onde me destaquei academicamente, desenvolvi inglês fluente e excelente adaptabilidade multicultural.",
+                card_marathon_title: "Competição & Alta Performance",
+                card_marathon_desc: "Participei de uma maratona altamente competitiva alcançando o 12º lugar. Essa experiência lapidou minha resiliência, trabalho sob pressão e raciocínio lógico rápido para solucionar problemas em tempo recorde.",
+                dash_title: "Insights & Relatórios", dash_subtitle: "Passe o mouse pelos gráficos para interagir com os dados.", dash_live: "SIMULAÇÃO DE DADOS AO VIVO",
+                tools_title: "Minhas Ferramentas Técnicas", tools_subtitle: "O arsenal que utilizo para investigar, modelar e apresentar soluções.",
+                contact_title: "Vamos Conversar?", contact_desc: "Preencha o formulário abaixo e a mensagem cairá diretamente no meu e-mail principal.",
+                btn_send: "Enviar Mensagem"
+            },
+            en: {
+                nav_home: "Home", nav_about: "Journey", nav_dashboards: "Insights", nav_tools: "Tools", nav_contact: "Contact",
+                badge_title: "Available for Internship • Junior • Entry Level",
+                badge_hover: "Ready to investigate bottlenecks and make a real impact on your team!",
+                hero_title: "Data Specialist & <br><span>Problem Solver</span>",
+                hero_desc: "I don't limit myself to out-of-the-box tools. I apply critical thinking, advanced logic, and data intelligence to investigate structural business bottlenecks and deliver efficient solutions that generate real value.",
+                btn_about: "Discover my journey", btn_contact: "Get in Touch",
+                about_title: "Experience & Resilience", about_subtitle: "Experiences that forged my communication, adaptability, and logic.",
+                card_google_title: "Google Data Analytics Professional", card_google_status: "OFFICIAL CERTIFICATION - IN PROGRESS",
+                card_google_desc: "Hands-on immersion guided by Google in data cleaning, structured analysis, and utilizing data intelligence to drive strategic decisions for complex businesses.",
+                card_uk_title: "United Kingdom & Portugal", 
+                card_uk_desc: "Solid international experience. I studied game development at a university in England, where I excelled academically, developed fluent English, and built strong multicultural adaptability.",
+                card_marathon_title: "Competition & High Performance",
+                card_marathon_desc: "Participated in a highly competitive marathon, securing 12th place. This experience sharpened my resilience, ability to work under pressure, and quick logical reasoning to solve problems in record time.",
+                dash_title: "Insights & Reports", dash_subtitle: "Hover over the charts to interact with the data.", dash_live: "LIVE DATA SIMULATION",
+                tools_title: "My Technical Tools", tools_subtitle: "The arsenal I use to investigate, model, and present solutions.",
+                contact_title: "Let's Talk?", contact_desc: "Fill out the form below and the message will go straight to my main email.",
+                btn_send: "Send Message"
+            }
+        };
+
+        let currentLang = 'pt';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'pt' ? 'en' : 'pt';
+            
+            // Atualiza botões
+            document.getElementById('lang-pt').classList.toggle('active', currentLang === 'pt');
+            document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
+
+            // Atualiza textos
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+
+        // ==========================================
+        // 3. DASHBOARDS INTERATIVOS (Chart.js)
+        // ==========================================
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Outfit';
+
+        function initCharts() {
+            // Gráfico de Barras (Eficiência)
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{
+                        label: 'Process Optimization (%)',
+                        data: [45, 60, 75, 92],
+                        backgroundColor: 'rgba(0, 242, 254, 0.7)',
+                        borderColor: '#00f2fe',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Process Optimization Growth' } },
+                    scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // Gráfico de Linha (Redução de Gargalos)
+            const ctxLine = document.getElementById('lineChart').getContext('2d');
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Bottleneck Resolution Time (hrs)',
+                        data: [120, 105, 80, 65, 40, 25],
+                        borderColor: '#ff0844',
+                        backgroundColor: 'rgba(255, 8, 68, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4 // Curva suave
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Bottleneck Resolution Time Reduction' } },
+                    scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+                }
+            });
+        }
+    </script>
 </body>
 </html>
