@@ -15,6 +15,9 @@
     
     <!-- Chart.js para os Dashboards Interativos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Tone.js para Efeitos Sonoros -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <style>
         :root {
@@ -42,6 +45,30 @@
             color: var(--text-light);
             overflow-x: hidden;
             line-height: 1.6;
+            cursor: default;
+        }
+
+        /* Notificação de Som */
+        #audio-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 9999;
+            box-shadow: 0 5px 20px rgba(0,242,254,0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+        }
+        #audio-toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
 
         /* BACKGROUND ANIMADO (Canvas) */
@@ -54,6 +81,20 @@
             z-index: -1;
             background: radial-gradient(circle at center, #111827 0%, #0b0f19 100%);
         }
+
+        /* ANIMAÇÕES DE SCROLL (REVEAL) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
 
         /* NAVEGAÇÃO */
         header {
@@ -84,9 +125,7 @@
             transition: transform 0.3s;
         }
 
-        .logo:hover {
-            transform: scale(1.05);
-        }
+        .logo:hover { transform: scale(1.05); }
 
         @keyframes gradient-text {
             0% { background-position: 0% 50%; }
@@ -105,10 +144,31 @@
             text-decoration: none;
             font-weight: 500;
             position: relative;
-            transition: color 0.3s;
+            transition: color 0.3s, transform 0.2s;
+            display: inline-block;
         }
 
-        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-links a:hover { 
+            color: var(--primary); 
+            transform: translateY(-2px);
+        }
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
 
         /* Botão Idioma Interativo */
         .lang-switch {
@@ -120,14 +180,15 @@
             border-radius: 30px;
             cursor: pointer;
             border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
         }
         
         .lang-switch:hover {
-            transform: scale(1.05);
+            transform: scale(1.1);
             border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            background: rgba(0,242,254,0.1);
         }
 
         .lang-switch span {
@@ -141,6 +202,7 @@
             opacity: 1;
             color: var(--primary);
             text-shadow: 0 0 8px rgba(0,242,254,0.6);
+            transform: scale(1.1);
         }
 
         /* HERO SECTION */
@@ -159,7 +221,7 @@
         .badge-container {
             position: relative;
             margin-bottom: 2rem;
-            cursor: default;
+            cursor: crosshair;
         }
 
         .badge {
@@ -173,13 +235,13 @@
             font-weight: 600;
             font-family: 'Space Grotesk', sans-serif;
             box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             letter-spacing: 1px;
         }
 
         .badge-container:hover .badge {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.5);
             background: rgba(0, 242, 254, 0.2);
             color: #fff;
         }
@@ -188,7 +250,7 @@
             position: absolute;
             bottom: 150%;
             left: 50%;
-            transform: translateX(-50%) translateY(15px);
+            transform: translateX(-50%) translateY(20px) scale(0.8);
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: #000;
             padding: 0.8rem 1.5rem;
@@ -197,7 +259,7 @@
             font-weight: 800;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             white-space: nowrap;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             pointer-events: none;
@@ -217,7 +279,7 @@
         .badge-container:hover .badge-tooltip {
             opacity: 1;
             visibility: visible;
-            transform: translateX(-50%) translateY(0);
+            transform: translateX(-50%) translateY(0) scale(1);
         }
 
         .hero h1 {
@@ -233,6 +295,11 @@
             background: linear-gradient(45deg, var(--primary), #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .hero h1 span:hover {
+            transform: scale(1.05) rotate(-2deg);
         }
 
         .hero p {
@@ -258,7 +325,7 @@
             text-decoration: none;
             position: relative;
             overflow: hidden;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: inline-flex;
             align-items: center;
             gap: 12px;
@@ -270,14 +337,19 @@
         .btn::before {
             content: '';
             position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
             background: rgba(255,255,255,0.2);
-            transition: all 0.4s ease;
+            transition: all 0.5s ease;
+            border-radius: 50%;
             z-index: -1;
+            transform: translate(-50%, -50%);
         }
 
-        .btn:hover::before { left: 0; }
+        .btn:hover::before { 
+            width: 300%; 
+            height: 300%; 
+        }
 
         .btn-primary {
             background: linear-gradient(45deg, var(--primary), var(--secondary));
@@ -288,7 +360,7 @@
 
         .btn-primary:hover {
             transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.7);
         }
 
         .btn-secondary {
@@ -301,11 +373,10 @@
         .btn-secondary:hover {
             transform: translateY(-5px) scale(1.05);
             border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
             background: rgba(0, 242, 254, 0.1);
         }
 
-        /* SEÇÕES GERAIS */
         section {
             padding: 6rem 5%;
             max-width: 1400px;
@@ -328,11 +399,11 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* SOBRE MIM (Cards 3D) */
         .about-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
+            perspective: 1000px;
         }
 
         .card {
@@ -341,10 +412,11 @@
             border-radius: 20px;
             padding: 2.5rem;
             backdrop-filter: blur(10px);
-            transition: all 0.5s ease;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
             cursor: pointer;
+            transform-style: preserve-3d;
         }
 
         .card::before {
@@ -359,9 +431,9 @@
         }
 
         .card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(0, 242, 254, 0.4);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0,242,254,0.1) inset;
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0,242,254,0.15) inset;
         }
 
         .card:hover::before { transform: scaleX(1); }
@@ -373,17 +445,19 @@
             transition: transform 0.5s ease;
         }
 
-        .card:hover i { transform: scale(1.2) rotate(10deg); }
+        .card:hover i { transform: scale(1.3) rotate(15deg); text-shadow: 0 0 20px var(--primary); }
 
         .card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
             font-family: 'Space Grotesk', sans-serif;
+            transform: translateZ(20px);
         }
 
         .card p {
             color: var(--text-muted);
             font-size: 1.1rem;
+            transform: translateZ(10px);
         }
 
         /* Destaque Google Course */
@@ -404,14 +478,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
             flex-shrink: 0;
-            font-size: 3rem;
-            transition: transform 0.5s;
+            font-size: 3.5rem;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .google-logo i { margin: 0; filter: none; }
-        .google-card:hover .google-logo { transform: rotate(360deg); }
+        .google-card:hover .google-logo { transform: rotate(360deg) scale(1.1); box-shadow: 0 0 50px rgba(255,255,255,0.5); }
+        .google-logo i { filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2)); }
 
         /* DASHBOARDS INTERATIVOS */
         .dashboard-container {
@@ -422,6 +496,11 @@
             padding: 3rem;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-container:hover {
+            border-color: rgba(255,255,255,0.3);
         }
 
         .dashboard-header {
@@ -462,7 +541,7 @@
 
         .charts-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
@@ -471,16 +550,32 @@
             border: 1px solid rgba(255,255,255,0.05);
             border-radius: 16px;
             padding: 1.5rem;
-            transition: all 0.3s;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: crosshair;
+        }
+
+        .chart-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            box-shadow: 0 0 0 0 rgba(0,242,254,0);
+            transition: all 0.4s ease;
+            pointer-events: none;
         }
 
         .chart-box:hover {
             transform: translateY(-5px) scale(1.02);
-            border-color: rgba(0,242,254,0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-color: rgba(0,242,254,0.4);
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .chart-box:hover::after {
+            box-shadow: 0 0 30px 0 rgba(0,242,254,0.15) inset;
         }
 
-        .chart-box canvas { width: 100% !important; max-height: 300px; }
+        .chart-box canvas { width: 100% !important; max-height: 280px; }
 
         /* FERRAMENTAS TÉCNICAS */
         .tools-grid {
@@ -491,455 +586,4 @@
         }
 
         .tool-item {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            width: 180px;
-            transition: all 0.4s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tool-item i, .tool-item svg {
-            font-size: 4rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            transition: all 0.4s;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
-        }
-
-        .tool-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.15);
-            background: rgba(255,255,255,0.02);
-        }
-
-        .tool-item:hover .fa-python { color: #3776AB; }
-        .tool-item:hover .fa-database { color: #F29111; }
-        .tool-item:hover .fa-file-excel { color: #217346; }
-        .tool-item:hover .fa-chart-simple { color: #F2C811; } /* PowerBI */
-        .tool-item:hover .fa-chart-pie { color: #4285F4; } /* Looker */
-
-        .tool-item span {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            display: block;
-        }
-
-        /* CONTATO */
-        .contact-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--surface-color);
-            border-radius: 24px;
-            padding: 4rem;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            text-align: center;
-        }
-
-        .contact-wrapper p {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            font-size: 1.2rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 1.2rem;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 12px;
-            color: var(--text-light);
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-
-        .contact-form input:focus, .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
-        }
-
-        .contact-form textarea { height: 150px; resize: vertical; }
-
-        @media (max-width: 900px) {
-            header { padding: 1rem; }
-            .nav-links { display: none; }
-            .google-card { flex-direction: column; text-align: center; }
-            .charts-grid { grid-template-columns: 1fr; }
-            .contact-wrapper { padding: 2rem; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Fundo Animado -->
-    <canvas id="particle-canvas"></canvas>
-
-    <!-- Cabeçalho -->
-    <header>
-        <a href="#" class="logo">Calebe Ferreira</a>
-        <ul class="nav-links">
-            <li><a href="#hero" data-i18n="nav_home">Início</a></li>
-            <li><a href="#about" data-i18n="nav_about">Trajetória</a></li>
-            <li><a href="#dashboards-section" data-i18n="nav_dashboards">Insights</a></li>
-            <li><a href="#tools" data-i18n="nav_tools">Ferramentas</a></li>
-            <li><a href="#contact" data-i18n="nav_contact">Contato</a></li>
-        </ul>
-        <div class="lang-switch" onclick="toggleLanguage()">
-            <span id="lang-pt" class="active">PT</span>
-            <span style="opacity: 0.5;">|</span>
-            <span id="lang-en">EN</span>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="badge-container">
-            <span class="badge" data-i18n="badge_title">Disponível para Estágio • Júnior • Entry Level</span>
-            <span class="badge-tooltip" data-i18n="badge_hover">Pronto para investigar gargalos e gerar impacto real no seu time!</span>
-        </div>
-        
-        <h1 data-i18n="hero_title">Especialista em Dados & <br><span>Problem Solver</span></h1>
-        
-        <p data-i18n="hero_desc">Não me limito a usar ferramentas prontas. Aplico pensamento crítico, raciocínio lógico avançado e inteligência de dados para investigar problemas estruturais de negócios e entregar soluções eficientes que geram valor real para a empresa.</p>
-        
-        <div class="btn-group">
-            <a href="#about" class="btn btn-primary">
-                <span data-i18n="btn_about">Conheça minha trajetória</span>
-                <i class="fa-solid fa-arrow-down"></i>
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-                <span data-i18n="btn_contact">Entrar em Contato</span>
-                <i class="fa-regular fa-paper-plane"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Trajetória & Vivência -->
-    <section id="about">
-        <div class="section-header">
-            <h2 data-i18n="about_title">Vivência & Resiliência</h2>
-            <p data-i18n="about_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">Experiências que forjaram minha comunicação, adaptação e lógica.</p>
-        </div>
-
-        <div class="about-grid">
-            <!-- Card Google -->
-            <div class="card google-card">
-                <div class="google-logo">
-                    <i class="fa-brands fa-google" style="color: #4285F4; background: conic-gradient(from 180deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-                </div>
-                <div>
-                    <h3 data-i18n="card_google_title">Google Data Analytics Professional</h3>
-                    <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem; letter-spacing: 1px;" data-i18n="card_google_status">CERTIFICAÇÃO OFICIAL - EM FORMAÇÃO</strong>
-                    <p data-i18n="card_google_desc">Imersão prática guiada pelo Google em limpeza de dados, análise estruturada e uso da inteligência de dados para orientar decisões estratégicas de negócios complexos.</p>
-                </div>
-            </div>
-
-            <!-- Card Reino Unido / PT -->
-            <div class="card">
-                <i class="fa-solid fa-earth-americas"></i>
-                <h3 data-i18n="card_uk_title">Reino Unido & Portugal</h3>
-                <p data-i18n="card_uk_desc">Vivência internacional sólida. Estudei desenvolvimento de jogos na faculdade na Inglaterra, onde me destaquei academicamente, desenvolvi inglês fluente e excelente adaptabilidade multicultural.</p>
-            </div>
-
-            <!-- Card Maratona -->
-            <div class="card">
-                <i class="fa-solid fa-trophy"></i>
-                <h3 data-i18n="card_marathon_title">Competição & Alta Performance</h3>
-                <p data-i18n="card_marathon_desc">Participei de uma maratona altamente competitiva alcançando o 12º lugar. Essa experiência lapidou minha resiliência, trabalho sob pressão e raciocínio lógico rápido para solucionar problemas em tempo recorde.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dashboards Interativos -->
-    <section id="dashboards-section">
-        <div class="section-header" style="margin-bottom: 2rem;">
-            <h2 data-i18n="dash_title">Insights & Relatórios</h2>
-            <p data-i18n="dash_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">Passe o mouse pelos gráficos para interagir com os dados.</p>
-        </div>
-
-        <div class="dashboard-container">
-            <div class="dashboard-header">
-                <h3 style="font-family: 'Space Grotesk';">Business Performance Overview</h3>
-                <span class="live-badge" data-i18n="dash_live">LIVE DATA SIMULATION</span>
-            </div>
-            
-            <div class="charts-grid">
-                <div class="chart-box">
-                    <canvas id="barChart"></canvas>
-                </div>
-                <div class="chart-box">
-                    <canvas id="lineChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Ferramentas -->
-    <section id="tools">
-        <div class="section-header">
-            <h2 data-i18n="tools_title">Minhas Ferramentas Técnicas</h2>
-            <p data-i18n="tools_subtitle" style="color: var(--text-muted); font-size: 1.2rem;">O arsenal que utilizo para investigar, modelar e apresentar soluções.</p>
-        </div>
-
-        <div class="tools-grid">
-            <div class="tool-item">
-                <i class="fa-brands fa-python"></i>
-                <span>Python</span>
-            </div>
-            <div class="tool-item">
-                <i class="fa-solid fa-database"></i>
-                <span>SQL</span>
-            </div>
-            <div class="tool-item">
-                <i class="fa-solid fa-chart-simple"></i>
-                <span>Power BI</span>
-            </div>
-            <div class="tool-item">
-                <i class="fa-solid fa-chart-pie"></i>
-                <span>Looker Studio</span>
-            </div>
-            <div class="tool-item">
-                <i class="fa-solid fa-file-excel"></i>
-                <span>Excel</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contato -->
-    <section id="contact">
-        <div class="contact-wrapper">
-            <h2 style="font-size: 2.5rem; font-family: 'Space Grotesk'; margin-bottom: 1rem; color: #fff;" data-i18n="contact_title">Vamos Conversar?</h2>
-            <p data-i18n="contact_desc">Preencha o formulário abaixo e a mensagem cairá diretamente no meu e-mail principal.</p>
-            
-            <!-- Usando FormSubmit apontando para o seu e-mail real -->
-            <form class="contact-form" action="https://formsubmit.co/calebeferreira00111@gmail.com" method="POST">
-                <!-- Desativa o captcha do formsubmit para melhorar a experiência -->
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://seusite.com/obrigado.html"> <!-- Opcional: Redirecionamento -->
-                
-                <input type="text" name="name" placeholder="Seu Nome / Empresa" required>
-                <input type="email" name="email" placeholder="Seu E-mail" required>
-                <textarea name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
-                
-                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                    <span data-i18n="btn_send">Enviar Mensagem</span> <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- JAVASCRIPT -->
-    <script>
-        // ==========================================
-        // 1. BACKGROUND ANIMADO (Rede de Dados)
-        // ==========================================
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        let particlesArray = [];
-        
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = (Math.random() - 0.5) * 1.5;
-                this.speedY = (Math.random() - 0.5) * 1.5;
-                this.color = '#00f2fe';
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if(this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
-                if(this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
-            }
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particlesArray = [];
-            let numberOfParticles = (canvas.width * canvas.height) / 15000;
-            for(let i = 0; i < numberOfParticles; i++){
-                particlesArray.push(new Particle());
-            }
-        }
-
-        function connectParticles() {
-            for(let a = 0; a < particlesArray.length; a++){
-                for(let b = a; b < particlesArray.length; b++){
-                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) 
-                                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-                    if(distance < (canvas.width/7) * (canvas.height/7)){
-                        let opacityValue = 1 - (distance/20000);
-                        ctx.strokeStyle = `rgba(0, 242, 254, ${opacityValue * 0.2})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for(let i = 0; i < particlesArray.length; i++){
-                particlesArray[i].update();
-                particlesArray[i].draw();
-            }
-            connectParticles();
-            requestAnimationFrame(animateParticles);
-        }
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            initParticles();
-        });
-
-        // Inicializa o fundo após carregamento
-        window.onload = () => {
-            initParticles();
-            animateParticles();
-            initCharts();
-        };
-
-        // ==========================================
-        // 2. SISTEMA DE TRADUÇÃO (PT / EN)
-        // ==========================================
-        const translations = {
-            pt: {
-                nav_home: "Início", nav_about: "Trajetória", nav_dashboards: "Insights", nav_tools: "Ferramentas", nav_contact: "Contato",
-                badge_title: "Disponível para Estágio • Júnior • Entry Level",
-                badge_hover: "Pronto para investigar gargalos e gerar impacto real no seu time!",
-                hero_title: "Especialista em Dados & <br><span>Problem Solver</span>",
-                hero_desc: "Não me limito a usar ferramentas prontas. Aplico pensamento crítico, raciocínio lógico avançado e inteligência de dados para investigar problemas estruturais de negócios e entregar soluções eficientes que geram valor real para a empresa.",
-                btn_about: "Conheça minha trajetória", btn_contact: "Entrar em Contato",
-                about_title: "Vivência & Resiliência", about_subtitle: "Experiências que forjaram minha comunicação, adaptação e lógica.",
-                card_google_title: "Google Data Analytics Professional", card_google_status: "CERTIFICAÇÃO OFICIAL - EM FORMAÇÃO",
-                card_google_desc: "Imersão prática guiada pelo Google em limpeza de dados, análise estruturada e uso da inteligência de dados para orientar decisões estratégicas de negócios complexos.",
-                card_uk_title: "Reino Unido & Portugal", 
-                card_uk_desc: "Vivência internacional sólida. Estudei desenvolvimento de jogos na faculdade na Inglaterra, onde me destaquei academicamente, desenvolvi inglês fluente e excelente adaptabilidade multicultural.",
-                card_marathon_title: "Competição & Alta Performance",
-                card_marathon_desc: "Participei de uma maratona altamente competitiva alcançando o 12º lugar. Essa experiência lapidou minha resiliência, trabalho sob pressão e raciocínio lógico rápido para solucionar problemas em tempo recorde.",
-                dash_title: "Insights & Relatórios", dash_subtitle: "Passe o mouse pelos gráficos para interagir com os dados.", dash_live: "SIMULAÇÃO DE DADOS AO VIVO",
-                tools_title: "Minhas Ferramentas Técnicas", tools_subtitle: "O arsenal que utilizo para investigar, modelar e apresentar soluções.",
-                contact_title: "Vamos Conversar?", contact_desc: "Preencha o formulário abaixo e a mensagem cairá diretamente no meu e-mail principal.",
-                btn_send: "Enviar Mensagem"
-            },
-            en: {
-                nav_home: "Home", nav_about: "Journey", nav_dashboards: "Insights", nav_tools: "Tools", nav_contact: "Contact",
-                badge_title: "Available for Internship • Junior • Entry Level",
-                badge_hover: "Ready to investigate bottlenecks and make a real impact on your team!",
-                hero_title: "Data Specialist & <br><span>Problem Solver</span>",
-                hero_desc: "I don't limit myself to out-of-the-box tools. I apply critical thinking, advanced logic, and data intelligence to investigate structural business bottlenecks and deliver efficient solutions that generate real value.",
-                btn_about: "Discover my journey", btn_contact: "Get in Touch",
-                about_title: "Experience & Resilience", about_subtitle: "Experiences that forged my communication, adaptability, and logic.",
-                card_google_title: "Google Data Analytics Professional", card_google_status: "OFFICIAL CERTIFICATION - IN PROGRESS",
-                card_google_desc: "Hands-on immersion guided by Google in data cleaning, structured analysis, and utilizing data intelligence to drive strategic decisions for complex businesses.",
-                card_uk_title: "United Kingdom & Portugal", 
-                card_uk_desc: "Solid international experience. I studied game development at a university in England, where I excelled academically, developed fluent English, and built strong multicultural adaptability.",
-                card_marathon_title: "Competition & High Performance",
-                card_marathon_desc: "Participated in a highly competitive marathon, securing 12th place. This experience sharpened my resilience, ability to work under pressure, and quick logical reasoning to solve problems in record time.",
-                dash_title: "Insights & Reports", dash_subtitle: "Hover over the charts to interact with the data.", dash_live: "LIVE DATA SIMULATION",
-                tools_title: "My Technical Tools", tools_subtitle: "The arsenal I use to investigate, model, and present solutions.",
-                contact_title: "Let's Talk?", contact_desc: "Fill out the form below and the message will go straight to my main email.",
-                btn_send: "Send Message"
-            }
-        };
-
-        let currentLang = 'pt';
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'pt' ? 'en' : 'pt';
-            
-            // Atualiza botões
-            document.getElementById('lang-pt').classList.toggle('active', currentLang === 'pt');
-            document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
-
-            // Atualiza textos
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) {
-                    el.innerHTML = translations[currentLang][key];
-                }
-            });
-        }
-
-        // ==========================================
-        // 3. DASHBOARDS INTERATIVOS (Chart.js)
-        // ==========================================
-        Chart.defaults.color = '#94a3b8';
-        Chart.defaults.font.family = 'Outfit';
-
-        function initCharts() {
-            // Gráfico de Barras (Eficiência)
-            const ctxBar = document.getElementById('barChart').getContext('2d');
-            new Chart(ctxBar, {
-                type: 'bar',
-                data: {
-                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-                    datasets: [{
-                        label: 'Process Optimization (%)',
-                        data: [45, 60, 75, 92],
-                        backgroundColor: 'rgba(0, 242, 254, 0.7)',
-                        borderColor: '#00f2fe',
-                        borderWidth: 1,
-                        borderRadius: 5
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false }, title: { display: true, text: 'Process Optimization Growth' } },
-                    scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
-                }
-            });
-
-            // Gráfico de Linha (Redução de Gargalos)
-            const ctxLine = document.getElementById('lineChart').getContext('2d');
-            new Chart(ctxLine, {
-                type: 'line',
-                data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                    datasets: [{
-                        label: 'Bottleneck Resolution Time (hrs)',
-                        data: [120, 105, 80, 65, 40, 25],
-                        borderColor: '#ff0844',
-                        backgroundColor: 'rgba(255, 8, 68, 0.2)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4 // Curva suave
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false }, title: { display: true, text: 'Bottleneck Resolution Time Reduction' } },
-                    scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
-                }
-            });
-        }
-    </script>
-</body>
-</html>
+            background: var(--surface
