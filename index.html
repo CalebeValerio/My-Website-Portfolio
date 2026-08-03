@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caleve Valerio | Data Analyst & Analytics Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--bg-card);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    /* Sections Shared */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 4rem;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--bg-secondary);
+      padding: 3rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .highlight-box {
+      background: var(--bg-primary);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .highlight-box h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .highlight-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-secondary);
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-card i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      padding: 3rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-card);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.3rem; }
+      .about-grid { grid-template-columns: 1fr; padding: 1.5rem; }
+      .nav-links { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navegação -->
+  <header>
+    <nav>
+      <a href="#" class="logo">Caleve<span>.Data</span></a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Disponível para Oportunidades</span>
+      <h1>Analista de Dados & Analytics Engineer em Formação</h1>
+      <p>Transformando complexidade e dados brutos em decisões estratégicas. Foco em Python, pensamento analítico e vivência internacional.</p>
+      <div>
+        <a href="#habilidades" class="btn">Ver Habilidades</a>
+        <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Mim -->
+  <section id="sobre">
+    <h2 class="section-title">Sobre Mim</h2>
+    <p class="section-subtitle">Trajetória orientada à lógica, resolução de problemas e comunicação global.</p>
+    
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Foco em Dados e Solução de Problemas</h3>
+        <p>Sou movido por lógica, disciplina e busca contínua por eficiência. Minha dedicação atual é 100% orientada para o ecossistema de Dados, unindo programação e análise para construir pipelines eficientes e extrair insights valiosos.</p>
+        <p>Com um histórico de estudos intensivos, trago uma mentalidade prática de resolução de problemas — focada em entregar soluções limpas e bem estruturadas.</p>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-box">
+          <h4><i class="fa-solid fa-globe"></i> Inglês Fluente & Vivência Internacional</h4>
+          <p>Experiência prática morando em outros países (Europa), o que me proporcionou inglês fluente com forte comunicação multicultural, rápida adaptabilidade e facilidade para atuar em equipes globais.</p>
+        </div>
+        <div class="highlight-box">
+          <h4><i class="fa-brands fa-python"></i> 100% Focado em Python</h4>
+          <p>Aprofundamento diário e prático em desenvolvimento de scripts, tratamento de dados, automação e lógica algorítmica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section id="habilidades">
+    <h2 class="section-title">Minhas Habilidades</h2>
+    <p class="section-subtitle">O que trago para a mesa em tecnologia, dados e comunicação.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fa-brands fa-python"></i>
+        <h4>Python para Dados</h4>
+        <p>Automação de rotinas, manipulação de dados, scripts analíticos e raciocínio lógico avançado.</p>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-database"></i>
+        <h4>SQL & Modelagem</h4>
+        <p>Consulta, extração e transformação de dados estruturados para responder perguntas de negócio.</p>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-language"></i>
+        <h4>Inglês Fluente</h4>
+        <p>Vivência e residência no exterior garantindo comunicação clara e natural para leitura, escrita e reuniões em inglês.</p>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h4>Lógica de Programação</h4>
+        <p>Forte base algorítmica, foco em performance e facilidade na resolução de problemas complexos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <h2 class="section-title">Vamos Conversar?</h2>
+    <p class="section-subtitle">Me envie uma mensagem por e-mail ou conecte-se nas redes sociais.</p>
+
+    <div class="contact-container">
+      <!-- Dica: Para fazer o formulário enviar de verdade sem programar backend, basta cadastrar no Formspree.io e colocar o link em action="" -->
+      <form action="https://formspree.io/f/SEU-CODIGO-AQUI" method="POST">
+        <input type="text" name="name" placeholder="Seu Nome" required>
+        <input type="email" name="email" placeholder="Seu E-mail" required>
+        <textarea name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
+        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Enviar Mensagem</button>
+      </form>
+
+      <div class="social-links">
+        <a href="https://linkedin.com/in/seu-perfil" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/seu-usuario" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:seuemail@email.com" title="E-mail"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2026 Caleve Valerio. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
