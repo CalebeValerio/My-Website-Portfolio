@@ -8,21 +8,26 @@
   <!-- Fontes e Ícones -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
     :root {
-      --bg-primary: #0a0f1d;
-      --bg-secondary: #111827;
-      --bg-card: #1e293b;
+      --bg-primary: #070b14;
+      --bg-secondary: #0c1322;
+      --bg-card: #141f36;
+      --bg-card-hover: #1c2b4a;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-glow: rgba(56, 189, 248, 0.28);
       --accent-secondary: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-color: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(56, 189, 248, 0.45);
+      --code-bg: #030712;
     }
 
     * {
@@ -39,7 +44,7 @@
     body {
       background-color: var(--bg-primary);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.75;
       overflow-x: hidden;
       position: relative;
     }
@@ -55,21 +60,22 @@
       pointer-events: none;
     }
 
-    /* Navegação */
+    /* Navegação / Header */
     header {
       position: fixed;
       top: 0;
       width: 100%;
-      background: rgba(10, 15, 29, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.90);
+      backdrop-filter: blur(16px);
       z-index: 1000;
       border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
     }
 
     nav {
-      max-width: 1200px;
+      max-width: 1350px;
       margin: 0 auto;
-      padding: 1rem 2rem;
+      padding: 1.1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -77,13 +83,13 @@
 
     .logo {
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: var(--text-main);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      letter-spacing: -0.5px;
+      gap: 0.6rem;
+      letter-spacing: -0.6px;
     }
 
     .logo span {
@@ -94,7 +100,7 @@
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.6rem;
       list-style: none;
       align-items: center;
     }
@@ -103,25 +109,31 @@
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: all 0.3s ease;
       cursor: pointer;
     }
 
     .nav-links a:hover {
       color: var(--accent);
-      text-shadow: 0 0 8px var(--accent-glow);
+      text-shadow: 0 0 10px var(--accent-glow);
     }
 
-    /* Botão de Tradução */
-    .lang-btn {
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    /* Botões do Menu Superior */
+    .btn-nav {
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--border-color);
       color: var(--accent);
       padding: 0.45rem 1rem;
       border-radius: 50px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -129,76 +141,81 @@
       transition: all 0.3s ease;
     }
 
-    .lang-btn:hover {
+    .btn-nav:hover {
       background: var(--accent);
       color: var(--bg-primary);
-      box-shadow: 0 0 15px var(--accent-glow);
+      box-shadow: 0 0 16px var(--accent-glow);
       transform: scale(1.05);
     }
 
-    /* Seção Hero */
+    .btn-nav.muted {
+      border-color: rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hero Section */
     .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6rem 2rem 4rem;
-      max-width: 1000px;
+      padding: 8.5rem 2rem 5rem;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    /* Badge Interativo com Tooltip */
     .badge-wrapper {
       position: relative;
       display: inline-block;
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
     }
 
     .badge {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
       color: var(--accent);
-      padding: 0.6rem 1.4rem;
+      padding: 0.65rem 1.6rem;
       border-radius: 50px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
       transition: all 0.3s ease;
-      animation: pulseBorder 2.5s infinite;
+      animation: pulseBorder 3s infinite;
     }
 
     .badge:hover {
-      background: rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.24);
       transform: translateY(-2px);
       box-shadow: 0 0 20px var(--accent-glow);
     }
 
     @keyframes pulseBorder {
       0%, 100% { border-color: rgba(56, 189, 248, 0.3); }
-      50% { border-color: rgba(56, 189, 248, 0.8); }
+      50% { border-color: rgba(56, 189, 248, 0.85); }
     }
 
     .badge-tooltip {
       position: absolute;
-      bottom: 120%;
+      bottom: 130%;
       left: 50%;
-      transform: translateX(-50%) scale(0.9);
+      transform: translateX(-50%) scale(0.92);
       background: var(--bg-card);
       color: var(--text-main);
-      padding: 0.8rem 1.2rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      width: 280px;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      width: 320px;
       border: 1px solid var(--accent);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 10;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 20;
     }
 
     .badge-wrapper:hover .badge-tooltip {
@@ -207,15 +224,15 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-size: clamp(2.8rem, 6.2vw, 4.6rem);
       font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-      letter-spacing: -1px;
+      line-height: 1.14;
+      margin-bottom: 1.4rem;
+      letter-spacing: -1.2px;
     }
 
     .hero h1 .gradient-text {
-      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-secondary) 100%);
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 55%, var(--accent-secondary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: inline-block;
@@ -224,46 +241,46 @@
     .hero p {
       font-size: 1.2rem;
       color: var(--text-muted);
-      max-width: 780px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.8;
+      max-width: 840px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.85;
     }
 
     .btn-group {
       display: flex;
-      gap: 1rem;
+      gap: 1.2rem;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 0.9rem 2.2rem;
+      padding: 0.95rem 2.4rem;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-decoration: none;
       transition: all 0.3s ease;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.7rem;
       border: none;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: var(--bg-primary);
-      box-shadow: 0 4px 15px var(--accent-glow);
+      box-shadow: 0 4px 18px var(--accent-glow);
     }
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 25px var(--accent-glow);
-      filter: brightness(1.1);
+      box-shadow: 0 10px 28px var(--accent-glow);
+      filter: brightness(1.12);
     }
 
     .btn-outline {
-      background: rgba(30, 41, 59, 0.6);
+      background: rgba(20, 31, 54, 0.7);
       color: var(--text-main);
       border: 1px solid var(--border-color);
     }
@@ -274,43 +291,69 @@
       transform: translateY(-3px);
     }
 
-    /* Seções Gerais */
+    /* Estatísticas do Hero */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin-top: 5rem;
+      width: 100%;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2.8rem;
+    }
+
+    .stat-item h3 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Estrutura Geral das Seções */
     section {
-      padding: 6rem 2rem;
-      max-width: 1200px;
+      padding: 7rem 2rem;
+      max-width: 1300px;
       margin: 0 auto;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 4rem;
+      margin-bottom: 4.8rem;
     }
 
     .section-header h2 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.8px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 600px;
+      font-size: 1.12rem;
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    /* Seção Sobre Mim & Trajetória */
+    /* Grid de Cartões (Sobre & Diferenciais) */
     .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
     }
 
     .interactive-card {
-      background: rgba(17, 24, 39, 0.8);
+      background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      padding: 2.2rem;
-      border-radius: 16px;
+      padding: 2.5rem;
+      border-radius: 18px;
       transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       position: relative;
       overflow: hidden;
@@ -325,23 +368,23 @@
       width: 4px;
       height: 100%;
       background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .interactive-card:hover {
       transform: translateY(-8px) scale(1.02);
       border-color: var(--accent);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-glow);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 18px var(--accent-glow);
     }
 
     .interactive-card i {
-      font-size: 2.2rem;
+      font-size: 2.4rem;
       color: var(--accent);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.4rem;
     }
 
     .interactive-card h3 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       margin-bottom: 0.8rem;
       color: var(--text-main);
     }
@@ -349,37 +392,312 @@
     .interactive-card p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
-    /* Badge de destaque Google */
     .google-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      padding: 0.35rem 0.8rem;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--success);
+      padding: 0.38rem 0.9rem;
       border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
-    /* Seção Dashboards & Reports Interativos */
+    /* Seção Linha do Tempo Expandida */
+    .timeline-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .timeline-container::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-secondary), transparent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1.5px;
+    }
+
+    .timeline-item {
+      padding: 1.2rem 3.5rem;
+      position: relative;
+      background: inherit;
+      width: 50%;
+    }
+
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      right: -11px;
+      background-color: var(--bg-primary);
+      border: 4px solid var(--accent);
+      top: 30px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .timeline-item.right::after {
+      left: -11px;
+    }
+
+    .timeline-item:hover::after {
+      background-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+      transform: scale(1.25);
+    }
+
+    .timeline-content {
+      padding: 2.2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      position: relative;
+      border-radius: 18px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-highlight);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* SEÇÃO NOVA: Inspecione Meu Código & Raciocínio (SQL & Python) */
+    .code-inspector-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 2.8rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .code-tab-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.75rem 1.6rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .code-tab-btn.active, .code-tab-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .code-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .code-panel.active {
+      display: grid;
+    }
+
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .code-keyword { color: #38bdf8; font-weight: 600; }
+    .code-string { color: #34d399; }
+    .code-comment { color: #64748b; font-style: italic; }
+    .code-func { color: #818cf8; }
+
+    .code-explanation {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .code-explanation h4 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .code-explanation p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+
+    .roi-badge {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--success);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* SEÇÃO NOVA: Calculadora Interativa de Eficiência & ROI */
+    .calculator-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 3rem;
+      margin-top: 5rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .slider-group {
+      margin-bottom: 2rem;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .calc-results {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-highlight);
+      border-radius: 18px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .calc-results h4 {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .calc-subtext {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Seção Dashboards & Reports */
     .dashboard-container {
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 2.5rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-radius: 22px;
+      padding: 2.8rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
     }
 
     .filter-bar {
       display: flex;
       gap: 0.8rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -388,7 +706,7 @@
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
-      padding: 0.6rem 1.4rem;
+      padding: 0.65rem 1.5rem;
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.9rem;
@@ -400,44 +718,44 @@
       background: var(--accent);
       color: var(--bg-primary);
       border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
+      box-shadow: 0 0 15px var(--accent-glow);
     }
 
     .charts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
+      gap: 2.2rem;
     }
 
     .chart-box {
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border-radius: 16px;
+      padding: 1.8rem;
       position: relative;
     }
 
     .chart-box h4 {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
+      font-size: 1.12rem;
+      margin-bottom: 1.2rem;
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     /* Seção Ferramentas Técnicas */
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
     }
 
     .tool-card {
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      padding: 1.8rem;
-      border-radius: 14px;
+      padding: 2.2rem;
+      border-radius: 18px;
       text-align: center;
       transition: all 0.3s;
       cursor: pointer;
@@ -446,29 +764,30 @@
     .tool-card:hover {
       transform: translateY(-6px);
       border-color: var(--accent);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.38);
     }
 
     .tool-icon {
-      font-size: 2.8rem;
+      font-size: 3rem;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .tool-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.28rem;
+      margin-bottom: 0.6rem;
     }
 
     .tool-card p {
       color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.65;
     }
 
     .progress-bar {
       width: 100%;
-      height: 6px;
+      height: 7px;
       background: var(--bg-primary);
       border-radius: 10px;
       overflow: hidden;
@@ -479,41 +798,99 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
       border-radius: 10px;
       width: 0;
-      transition: width 1.5s ease-in-out;
+      transition: width 1.8s cubic-bezier(0.1, 0.5, 0.3, 1);
+    }
+
+    /* SEÇÃO NOVA: Perguntas Frequentes (FAQ de Recrutadores - Acordeão) */
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .faq-question {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .faq-question:hover {
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .faq-item.active {
+      border-color: var(--border-highlight);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 2rem 1.8rem;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s;
     }
 
     /* Seção Contato */
     .contact-box {
-      max-width: 650px;
+      max-width: 720px;
       margin: 0 auto;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      padding: 3rem;
-      border-radius: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      padding: 3.5rem;
+      border-radius: 22px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
     }
 
     form {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1.4rem;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     label {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     input, textarea {
       width: 100%;
-      padding: 1rem;
+      padding: 1.05rem;
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
       border-radius: 10px;
@@ -525,29 +902,29 @@
     input:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     textarea {
-      min-height: 140px;
+      min-height: 150px;
       resize: vertical;
     }
 
     .social-links {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-      padding-top: 2rem;
+      gap: 1.6rem;
+      margin-top: 2.8rem;
+      padding-top: 2.2rem;
       border-top: 1px solid var(--border-color);
     }
 
     .social-links a {
       color: var(--text-muted);
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       transition: all 0.3s;
-      width: 45px;
-      height: 45px;
+      width: 50px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -560,24 +937,34 @@
     .social-links a:hover {
       color: var(--accent);
       border-color: var(--accent);
-      transform: translateY(-3px) scale(1.1);
-      box-shadow: 0 0 15px var(--accent-glow);
+      transform: translateY(-4px) scale(1.12);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     footer {
       text-align: center;
-      padding: 3rem 2rem;
+      padding: 3.5rem 2rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
     }
 
     /* Responsividade */
+    @media (max-width: 950px) {
+      .timeline-container::after { left: 31px; }
+      .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+      .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+      .timeline-item.left::after, .timeline-item.right::after { left: 21px; }
+      .code-panel { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
     @media (max-width: 768px) {
       nav { padding: 1rem; }
       .nav-links { display: none; }
-      .hero { padding-top: 7rem; }
-      .contact-box { padding: 1.8rem; }
+      .hero { padding-top: 7.5rem; }
+      .contact-box { padding: 2rem; }
     }
   </style>
 </head>
@@ -591,14 +978,24 @@
     <nav>
       <a href="#" class="logo">Calebe<span>.Analytics</span></a>
       <ul class="nav-links">
-        <li><a href="#sobre" class="nav-item" data-i18n="navAbout">Sobre & Trajetória</a></li>
-        <li><a href="#dashboards" class="nav-item" data-i18n="navDash">Dashboards & Relatórios</a></li>
-        <li><a href="#ferramentas" class="nav-item" data-i18n="navTools">Ferramentas Técnicas</a></li>
-        <li><a href="#contato" class="nav-item" data-i18n="navContact">Contato</a></li>
+        <li><a href="#sobre" data-i18n="navAbout">Diferenciais</a></li>
+        <li><a href="#historia" data-i18n="navHistory">Minha História</a></li>
+        <li><a href="#inspecao" data-i18n="navCode">Inspeção de Código</a></li>
+        <li><a href="#dashboards" data-i18n="navDash">Dashboards</a></li>
+        <li><a href="#ferramentas" data-i18n="navTools">Ferramentas</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ Recrutadores</a></li>
+        <li><a href="#contato" data-i18n="navContact">Contato</a></li>
       </ul>
-      <button id="lang-toggle" class="lang-btn">
-        <i class="fa-solid fa-globe"></i> <span id="lang-text">EN / PT</span>
-      </button>
+      <div class="nav-actions">
+        <!-- Botão Mute / Áudio Discreto -->
+        <button id="sound-toggle" class="btn-nav muted" title="Ativar/Desativar Sons Sutis">
+          <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+        </button>
+        <!-- Botão de Idiomas -->
+        <button id="lang-toggle" class="btn-nav">
+          <i class="fa-solid fa-globe"></i> <span id="lang-text">EN / PT</span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -628,34 +1025,57 @@
         <a href="#sobre" class="btn btn-primary">
           <i class="fa-solid fa-chart-line"></i> <span data-i18n="btnAbout">Conheça Minha Trajetória</span>
         </a>
+        <a href="#inspecao" class="btn btn-outline">
+          <i class="fa-solid fa-code"></i> <span data-i18n="btnCode">Ver Código em Ação</span>
+        </a>
         <a href="#contato" class="btn btn-outline">
           <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">Entrar em Contato</span>
         </a>
       </div>
+
+      <!-- Estatísticas do Hero -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>5+</h3>
+          <p data-i18n="stat1Text">Anos de Vivência Internacional (Europa)</p>
+        </div>
+        <div class="stat-item">
+          <h3>12º</h3>
+          <p data-i18n="stat2Text">Lugar na Maratona de Lógica Uberhub (200+ Pessoas)</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p data-i18n="stat3Text">Foco Diário em Solução de Problemas com Dados</p>
+        </div>
+        <div class="stat-item">
+          <h3 style="color: var(--success);">Google</h3>
+          <p data-i18n="stat4Text">Formação Profissional em Data Analytics</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Seção Sobre & Trajetória -->
+  <!-- Seção Sobre & Diferenciais -->
   <section id="sobre">
     <div class="section-header">
-      <h2 data-i18n="aboutTitle">Minha Trajetória & Diferenciais</h2>
-      <p data-i18n="aboutSub">Uma jornada guiada por desafios práticos, vivência multicultural e resiliência algorítmica.</p>
+      <h2 data-i18n="aboutTitle">Meus Diferenciais no Negócio</h2>
+      <p data-i18n="aboutSub">Como minhas habilidades técnicas e interpessoais resolvem desafios reais de empresas modernas.</p>
     </div>
 
     <div class="about-grid">
       <div class="interactive-card">
         <i class="fa-solid fa-earth-americas"></i>
-        <h3 data-i18n="card1Title">Inglês Fluente & Vivência Global</h3>
+        <h3 data-i18n="card1Title">Inglês Fluente & Comunicação Global</h3>
         <p data-i18n="card1Desc">
-          Morei por mais de 5 anos entre Portugal e Reino Unido. Essa vivência me conferiu fluência em inglês (acento britânico) e extrema facilidade para comunicação clara em equipes internacionais e multiculturais.
+          Morei 1 ano e meio em Portugal e 3 anos e meio na Inglaterra. Desenvolvi fluência natural com sotaque britânico, habilidade multicultural e comunicação extremamente clara com equipes diversas e partes interessadas (stakeholders).
         </p>
       </div>
 
       <div class="interactive-card">
         <i class="fa-solid fa-gamepad"></i>
-        <h3 data-i18n="card2Title">Lógica em Jogos & Destaque Escolar</h3>
+        <h3 data-i18n="card2Title">Lógica de Jogos para Solução Analítica</h3>
         <p data-i18n="card2Desc">
-          Estudei desenvolvimento de jogos em faculdade britânica e cursei programação lógica (Construct e C#). Destaque em criatividade algorítmica e resolução de quebra-cabeças lógicos desde a escola no exterior.
+          Estudei programação de jogos em faculdade britânica e cursei lógica em Construct 3 e C# no Unity. Essa base ensina a decompor problemas complexos e encontrar erros de lógica com rapidez e precisão matemática.
         </p>
       </div>
 
@@ -663,18 +1083,244 @@
         <i class="fa-solid fa-trophy"></i>
         <h3 data-i18n="card3Title">12º Lugar • Maratona Uberhub</h3>
         <p data-i18n="card3Desc">
-          Em competição de alta intensidade com mais de 200 participantes, fiquei em 12º lugar no desafio de resolução lógica de problemas. Prova real da capacidade de pensar rápido sob pressão.
+          Em uma maratona de alto nível com mais de 200 participantes no curso de 1 mês da Uberhub, conquistei a 12ª posição resolvendo problemas lógicos sob pressão extrema — provando agilidade mental e resiliência.
         </p>
       </div>
 
       <div class="interactive-card">
         <div class="google-badge">
-          <i class="fa-brands fa-google"></i> Em Andamento
+          <i class="fa-brands fa-google"></i> Certificação em Andamento
         </div>
         <h3 data-i18n="card4Title">Google Data Analytics Professional</h3>
         <p data-i18n="card4Desc">
-          Formação aprofundada nas melhores práticas de dados da indústria: tratamento, estatística, visualização e resposta a problemas de negócios utilizando metodologias de padrão global.
+          Aprofundamento diário e estruturado nas metodologias mais utilizadas mundialmente para limpeza, exploração, visualização e resposta a perguntas críticas de negócio com dados confiáveis.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Linha do Tempo Expandida -->
+  <section id="historia">
+    <div class="section-header">
+      <h2 data-i18n="historyTitle">Minha História & Trajetória</h2>
+      <p data-i18n="historySub">De experiências internacionais até a consolidação técnica em Análise de Dados e Analytics Engineering.</p>
+    </div>
+
+    <div class="timeline-container">
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-date">Vivência em Portugal • 1.5 Anos</span>
+          <h3 data-i18n="time1Title">Imersão em Portugal & Adaptabilidade</h3>
+          <p data-i18n="time1Desc">
+            Vivi por um ano e meio em Portugal, onde aprendi a socializar com pessoas de culturas diferentes, gerenciar adaptação a novos ecossistemas e desenvolver autonomia vivendo longe da zona de conforto.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <span class="timeline-date">Reino Unido • 3.5 Anos</span>
+          <h3 data-i18n="time2Title">Fluência Britânica & College of Games</h3>
+          <p data-i18n="time2Desc">
+            Residi na Inglaterra por três anos e meio, alcançando fluência plena no idioma inglês com pronúncia britânica. Completei certificado em estudos de jogos no college britânico e dominei lógica algorítmica.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-date">Estudos Práticos • Lógica de Programação</span>
+          <h3 data-i18n="time3Title">Construct 3 & C# no Unity</h3>
+          <p data-i18n="time3Desc">
+            Durante um ano intensivo, dediquei-me ao estudo de lógica de programação no Construct 3 e autodidatismo em C# para Unity, moldando um pensamento analítico focado no comportamento de variáveis e performance.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <span class="timeline-date">Desafio Uberhub • 12º / 200 Pessoas</span>
+          <h3 data-i18n="time4Title">Maratona de Problem Solving</h3>
+          <p data-i18n="time4Desc">
+            Conclui curso intensivo de 1 mês na Uberhub com foco em resolução prática de problemas, superando mais de 180 programadores em maratona técnica e garantindo certificado de excelência.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-date">Foco Atual • 18 Anos & 6h Diárias</span>
+          <h3 data-i18n="time5Title">Imersão Total: Python, SQL & BI</h3>
+          <p data-i18n="time5Desc">
+            Atualmente, dedico de 5 a 6 horas diárias de estudo focados na estruturação de pipelines, consultas SQL avançadas, scripts Python analíticos e visualização em Looker Studio e Power BI.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO NOVA: Inspeção de Código & Raciocínio Analítico -->
+  <section id="inspecao">
+    <div class="section-header">
+      <h2 data-i18n="codeTitle">Inspecione Meu Raciocínio Técnico</h2>
+      <p data-i18n="codeSub">Veja como transformo problemas reais de empresas em código SQL limpo, automação Python e resultados de negócio.</p>
+    </div>
+
+    <div class="code-inspector-container">
+      <div class="code-tabs">
+        <button class="code-tab-btn active" data-code="sql-clean">
+          <i class="fa-solid fa-database"></i> <span data-i18n="codeTab1">SQL: Limpeza & Modelagem</span>
+        </button>
+        <button class="code-tab-btn" data-code="py-auto">
+          <i class="fa-brands fa-python"></i> <span data-i18n="codeTab2">Python: Automação de Rotina</span>
+        </button>
+        <button class="code-tab-btn" data-code="sql-kpi">
+          <i class="fa-solid fa-chart-pie"></i> <span data-i18n="codeTab3">SQL: Agregação de KPIs</span>
+        </button>
+      </div>
+
+      <!-- Aba 1: SQL Limpeza -->
+      <div id="sql-clean" class="code-panel active">
+        <div class="code-box">
+          <div class="code-header">
+            <span>script_limpeza_vendas.sql</span>
+            <span>Dialeto: PostgreSQL / BigQuery</span>
+          </div>
+          <pre><code><span class="code-comment">-- Tratamento de registros nulos e duplicatas</span>
+<span class="code-keyword">WITH</span> vendas_limpas <span class="code-keyword">AS</span> (
+  <span class="code-keyword">SELECT</span>
+    id_transacao,
+    COALESCE(id_cliente, <span class="code-string">'CLIENTE_ANONIMO'</span>) <span class="code-keyword">AS</span> id_cliente,
+    UPPER(TRIM(cidade)) <span class="code-keyword">AS</span> cidade_padronizada,
+    <span class="code-func">ROUND</span>(valor_total, 2) <span class="code-keyword">AS</span> valor_receita,
+    data_transacao,
+    <span class="code-func">ROW_NUMBER</span>() <span class="code-keyword">OVER</span>(
+      <span class="code-keyword">PARTITION BY</span> id_transacao 
+      <span class="code-keyword">ORDER BY</span> data_processamento <span class="code-keyword">DESC</span>
+    ) <span class="code-keyword">AS</span> num_linha
+  <span class="code-keyword">FROM</span> `empresa.varejo.pedidos_brutos`
+  <span class="code-keyword">WHERE</span> status_pedido != <span class="code-string">'CANCELADO'</span>
+)
+<span class="code-keyword">SELECT</span> * <span class="code-keyword">FROM</span> vendas_limpas <span class="code-keyword">WHERE</span> num_linha = 1;</code></pre>
+        </div>
+
+        <div class="code-explanation">
+          <h4 data-i18n="exp1Title"><i class="fa-solid fa-lightbulb"></i> Por que esse código gera valor?</h4>
+          <p data-i18n="exp1Text">
+            Dados de vendas do varejo frequentemente chegam com duplicações devido a quedas no sistema e valores nulos. Utilizando <strong>CTEs (Common Table Expressions)</strong> e <strong>Window Functions</strong> (`ROW_NUMBER`), garanto que cada pedido seja contado apenas uma vez, eliminando inflação artificial de receita nas métricas da diretoria.
+          </p>
+          <div class="roi-badge" data-i18n="exp1Roi">
+            <i class="fa-solid fa-check"></i> Impacto: 100% de precisão nos relatórios financeiros.
+          </div>
+        </div>
+      </div>
+
+      <!-- Aba 2: Python Automação -->
+      <div id="py-auto" class="code-panel">
+        <div class="code-box">
+          <div class="code-header">
+            <span>etl_pipeline_automatico.py</span>
+            <span>Biblioteca: Pandas & SQLAlchemy</span>
+          </div>
+          <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+<span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> datetime
+
+<span class="code-comment"># 1. Extração automatizada sem planilhas manuais</span>
+<span class="code-keyword">def</span> <span class="code-func">executar_pipeline_diario</span>():
+    url_origem = <span class="code-string">"https://api.empresa.com/v1/vendas"</span>
+    df_bruto = pd.<span class="code-func">read_json</span>(url_origem)
+    
+    <span class="code-comment"># 2. Tratamento analítico de outliers</span>
+    corte_superior = df_bruto[<span class="code-string">'valor'</span>].<span class="code-func">quantile</span>(0.99)
+    df_filtrado = df_bruto[df_bruto[<span class="code-string">'valor'</span>] <= corte_superior]
+    
+    <span class="code-comment"># 3. Carga direta para o banco do Looker Studio / BI</span>
+    df_filtrado.<span class="code-func">to_sql</span>(<span class="code-string">'kpis_vendas_diarias'</span>, con=engine, 
+                       if_exists=<span class="code-string">'replace'</span>, index=<span class="code-keyword">False</span>)
+    <span class="code-func">print</span>(f<span class="code-string">"Pipeline concluído com sucesso em {datetime.now()}"</span>)</code></pre>
+        </div>
+
+        <div class="code-explanation">
+          <h4 data-i18n="exp2Title"><i class="fa-solid fa-lightbulb"></i> Por que esse código gera valor?</h4>
+          <p data-i18n="exp2Text">
+            Muitas equipes perdem horas semanais baixando arquivos CSV e copiando para o Excel. Criei um script Python agendado que extrai os dados via API, remove automaticamente valores discrepantes (outliers que distorcem médias) e atualiza o banco de dados que alimenta os painéis de BI.
+          </p>
+          <div class="roi-badge" data-i18n="exp2Roi">
+            <i class="fa-solid fa-check"></i> Impacto: Economia de 15h operacionais/mês por analista.
+          </div>
+        </div>
+      </div>
+
+      <!-- Aba 3: SQL KPIs -->
+      <div id="sql-kpi" class="code-panel">
+        <div class="code-box">
+          <div class="code-header">
+            <span>analise_retencao_cohort.sql</span>
+            <span>Dialeto: SQL / Análise Estatística</span>
+          </div>
+          <pre><code><span class="code-comment">-- Cálculo de Ticket Médio e Churn por Região</span>
+<span class="code-keyword">SELECT</span>
+  regiao_cliente,
+  <span class="code-func">COUNT</span>(<span class="code-keyword">DISTINCT</span> id_cliente) <span class="code-keyword">AS</span> total_clientes,
+  <span class="code-func">ROUND</span>(<span class="code-func">AVG</span>(receita_mensal), 2) <span class="code-keyword">AS</span> ticket_medio,
+  <span class="code-func">ROUND</span>(
+    <span class="code-func">SUM</span>(<span class="code-keyword">CASE WHEN</span> dias_inativo > 90 <span class="code-keyword">THEN</span> 1 <span class="code-keyword">ELSE</span> 0 <span class="code-keyword">END</span>) * 100.0 / 
+    <span class="code-func">COUNT</span>(id_cliente), 1
+  ) <span class="code-keyword">AS</span> taxa_churn_pct
+<span class="code-keyword">FROM</span> `empresa.bi.historico_clientes`
+<span class="code-keyword">GROUP BY</span> regiao_cliente
+<span class="code-keyword">ORDER BY</span> receita_mensal <span class="code-keyword">DESC</span>;</code></pre>
+        </div>
+
+        <div class="code-explanation">
+          <h4 data-i18n="exp3Title"><i class="fa-solid fa-lightbulb"></i> Por que esse código gera valor?</h4>
+          <p data-i18n="exp3Text">
+            Uma consulta SQL concisa que revela imediatamente quais regiões têm clientes com maior risco de cancelamento (Churn > 90 dias inativos). Isso permite que a equipe de Marketing tome ações preventivas de retenção antes do cliente abandonar a marca.
+          </p>
+          <div class="roi-badge" data-i18n="exp3Roi">
+            <i class="fa-solid fa-check"></i> Impacto: Identificação acionável de receita em risco.
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculadora Interativa de Eficiência -->
+      <div class="calculator-box">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.8rem;" data-i18n="calcTitle">Simulador: Quanto minha automação economiza para sua empresa?</h3>
+          <p style="font-size: 0.95rem;" data-i18n="calcSub">Arraste os seletores abaixo e veja o impacto financeiro e de tempo de substituir planilhas manuais por rotinas Python/SQL.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div>
+            <div class="slider-group">
+              <label>
+                <span data-i18n="slider1Label">Horas gastas em planilhas/semana:</span>
+                <span id="hours-val" style="color: var(--accent); font-weight: 800;">10 horas</span>
+              </label>
+              <input type="range" id="slider-hours" min="2" max="40" value="10">
+            </div>
+
+            <div class="slider-group">
+              <label>
+                <span data-i18n="slider2Label">Custo médio por hora da equipe:</span>
+                <span id="rate-val" style="color: var(--accent); font-weight: 800;">R$ 50 / hora</span>
+              </label>
+              <input type="range" id="slider-rate" min="20" max="200" step="5" value="50">
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.85rem;" data-i18n="calcNote">
+              * Baseado em uma automação que reduz 80% do tempo gasto em tarefas operacionais manuais.
+            </p>
+          </div>
+
+          <div class="calc-results">
+            <h4 data-i18n="calcResultHeader">ECONOMIA ANUAL ESTIMADA</h4>
+            <div class="calc-number" id="calc-money">R$ 19.200</div>
+            <div class="calc-subtext"><span id="calc-hours-saved">384</span> <span data-i18n="calcHoursText">horas operacionais liberadas/ano</span></div>
+            <a href="#contato" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.9rem;">
+              <i class="fa-solid fa-bolt"></i> <span data-i18n="calcBtn">Quero esse ganho de eficiência</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -701,6 +1347,14 @@
         <div class="chart-box">
           <h4 data-i18n="chart2Title"><i class="fa-solid fa-chart-pie"></i> Competências Aplicadas (%)</h4>
           <canvas id="chart2"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4 data-i18n="chart3Title"><i class="fa-solid fa-chart-line"></i> Simulação de Ganho de Eficiência (%)</h4>
+          <canvas id="chart3"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4 data-i18n="chart4Title"><i class="fa-solid fa-bullseye"></i> Perfil Analítico 360º</h4>
+          <canvas id="chart4"></canvas>
         </div>
       </div>
     </div>
@@ -739,7 +1393,71 @@
         <i class="fa-solid fa-database tool-icon"></i>
         <h3>SQL & Estruturação</h3>
         <p data-i18n="toolSqlDesc">Consultas, JOINs, agregação e extração de insights de bancos de dados relacionais.</p>
-        <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+      </div>
+
+      <div class="tool-card">
+        <i class="fa-solid fa-language tool-icon"></i>
+        <h3>Inglês Britânico Fluente</h3>
+        <p data-i18n="toolLangDesc">Comunicação multicultural nativa adquirida em 5 anos vivendo entre Reino Unido e Portugal.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="98%"></div></div>
+      </div>
+
+      <div class="tool-card">
+        <i class="fa-solid fa-code tool-icon"></i>
+        <h3>Lógica & Algoritmos</h3>
+        <p data-i18n="toolLogicDesc">Base de lógica adquirida com programação para jogos (Construct 3 e C#) e Maratona Uberhub.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO NOVA: FAQ para Recrutadores (Acordeão Animado) -->
+  <section id="faq">
+    <div class="section-header">
+      <h2 data-i18n="faqTitle">Perguntas Frequentes de Recrutadores</h2>
+      <p data-i18n="faqSub">Respostas diretas sobre minha transição, metodologia de trabalho e valor estratégico para sua equipe.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq1Q">Por que alguém com background em jogos é excelente em Análise de Dados?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer" data-i18n="faq1A">
+          O desenvolvimento de jogos exige uma precisão algorítmica rigorosa: cada frame, variável e colisão depende de lógica matemática e performance. Ao aplicar essa mentalidade em Análise de Dados e Analytics Engineering, consigo rastrear bugs em pipelines SQL ou Python e otimizar rotinas de ETL com velocidade superior.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq2Q">Qual a sua rotina atual de estudos e disponibilidade de contratação?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer" data-i18n="faq2A">
+          Atualmente dedico de 5 a 6 horas diárias de foco ininterrupto em Python, SQL e BI, além de avançar no Certificado Profissional de Data Analytics do Google. Estou 100% disponível para início imediato em posições de estágio, júnior ou entry-level em formato remoto ou híbrido.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq3Q">Como o inglês fluente britânico ajuda na prática em uma equipe de Dados?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer" data-i18n="faq3A">
+          A documentação técnica das maiores ferramentas do mundo e as melhores referências da indústria estão em inglês. Além de ler e escrever com fluência nativa, minha vivência de 5 anos na Europa garante que posso conduzir apresentações de relatórios para diretoria estrangeira sem barreiras idiomáticas.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq4Q">O que significou o 12º lugar na Maratona de Problem Solving da Uberhub?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer" data-i18n="faq4A">
+          Foi um desafio técnico intensivo em um ecossistema competitivo com mais de 200 participantes. Terminar em 12º lugar provou minha capacidade de raciocinar com agilidade, manter a compostura sob limite de tempo e entregar soluções lógicas funcionais.
+        </div>
       </div>
     </div>
   </section>
@@ -752,7 +1470,6 @@
     </div>
 
     <div class="contact-box">
-      <!-- Envio grátis e nativo configurado para calebeferreira00111@gmail.com -->
       <form action="https://formsubmit.co/calebeferreira00111@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Novo contato pelo Site Portfólio - Calebe!">
         <input type="hidden" name="_captcha" value="false">
@@ -790,388 +1507,494 @@
     <p>&copy; 2026 Calebe Ferreira • <span data-i18n="footerText">Desenvolvido com foco em lógica, dados e valor de negócio.</span></p>
   </footer>
 
-  <!-- SCRIPT INTEGRADO: ÁUDIO, CANVAS, CHARTS E TRADUÇÃO -->
+  <!-- SCRIPT INTEGRADO: ÁUDIO DISCRETO, MUTE TOGGLE, CALCULADORA, FAQ, CANVAS E TRADUÇÃO -->
   <script>
     /* ==========================================================
-       1. SISTEMA DE ÁUDIO REAL (WEB AUDIO API - ZERO ARQUIVOS)
+       1. SISTEMA DE ÁUDIO DISCRETO & BOTÃO MUTE
        ========================================================== */
-    class SoundManager {
+    class DiscreetSound {
       constructor() {
         this.ctx = null;
-        this.initialized = false;
+        this.muted = true; // Inicia mutado para evitar desconforto até ativação
       }
 
       init() {
-        if (!this.initialized) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            this.ctx = new AudioContextClass();
-            this.initialized = true;
+        try {
+          if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
           }
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch(e) {}
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        const icon = document.getElementById('sound-icon');
+        const btn = document.getElementById('sound-toggle');
+        if (icon && btn) {
+          if (this.muted) {
+            icon.className = 'fa-solid fa-volume-xmark';
+            btn.classList.add('muted');
+          } else {
+            icon.className = 'fa-solid fa-volume-high';
+            btn.classList.remove('muted');
+            this.playClick();
+          }
         }
       }
 
       playHover() {
+        if (this.muted) return;
         try {
           this.init();
           if (!this.ctx) return;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(587.33, this.ctx.currentTime); // D5
-          osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.08); // A5
-          gain.gain.setValueAtTime(0.035, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(500, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(350, this.ctx.currentTime + 0.015);
+          gain.gain.setValueAtTime(0.008, this.ctx.currentTime); // Volume ultrabaixo e discreto
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.015);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start();
-          osc.stop(this.ctx.currentTime + 0.08);
+          osc.stop(this.ctx.currentTime + 0.015);
         } catch(e) {}
       }
 
       playClick() {
+        if (this.muted) return;
         try {
           this.init();
           if (!this.ctx) return;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(330, this.ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(110, this.ctx.currentTime + 0.1);
-          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(280, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, this.ctx.currentTime + 0.03);
+          gain.gain.setValueAtTime(0.018, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.03);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start();
-          osc.stop(this.ctx.currentTime + 0.1);
-        } catch(e) {}
-      }
-
-      playSwitch() {
-        try {
-          this.init();
-          if (!this.ctx) return;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(440, this.ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(660, this.ctx.currentTime + 0.12);
-          gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start();
-          osc.stop(this.ctx.currentTime + 0.12);
+          osc.stop(this.ctx.currentTime + 0.03);
         } catch(e) {}
       }
     }
 
-    const sound = new SoundManager();
+    const sfx = new DiscreetSound();
 
-    // Adicionando sons interativos em todos os botões e cards
-    document.querySelectorAll('a, button, .interactive-card, .tool-card, .badge').forEach(el => {
-      el.addEventListener('mouseenter', () => sound.playHover());
-      el.addEventListener('click', () => sound.playClick());
-    });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sound-toggle')?.addEventListener('click', () => sfx.toggleMute());
 
-
-    /* ==========================================================
-       2. FUNDO CANVAS INTERATIVO (REDE DE DADOS FLUTUANTES)
-       ========================================================== */
-    const canvas = document.getElementById('canvas-background');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-    const mouse = { x: null, y: null, radius: 140 };
-
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.x;
-      mouse.y = e.y;
-    });
-
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      initParticles();
-    }
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.7;
-        this.vy = (Math.random() - 0.5) * 0.7;
-        this.radius = Math.random() * 2 + 1;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width) this.vx = -this.vx;
-        if (this.y < 0 || this.y > height) this.vy = -this.vy;
-
-        // Efeito com o mouse
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < mouse.radius) {
-          this.x -= dx * 0.02;
-          this.y -= dy * 0.02;
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
-        ctx.fill();
-      }
-    }
-
-    function initParticles() {
-      particles = [];
-      const numParticles = Math.min(Math.floor((width * height) / 14000), 70);
-      for (let i = 0; i < numParticles; i++) {
-        particles.push(new Particle());
-      }
-    }
-
-    function animateCanvas() {
-      ctx.clearRect(0, 0, width, height);
-      
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animateCanvas);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animateCanvas();
-
-
-    /* ==========================================================
-       3. GRÁFICOS INTERATIVOS (CHART.JS)
-       ========================================================== */
-    Chart.defaults.color = '#94a3b8';
-    Chart.defaults.font.family = "'Inter', sans-serif";
-
-    // Gráfico de Barras: Economia de Tempo/Eficiência
-    const ctxBar = document.getElementById('chart1').getContext('2d');
-    const chart1 = new Chart(ctxBar, {
-      type: 'bar',
-      data: {
-        labels: ['Processo Manual', 'Com Automação Python/SQL', 'Pós-Otimização'],
-        datasets: [{
-          label: 'Horas Gastas na Rotina',
-          data: [45, 12, 4],
-          backgroundColor: ['#334155', '#38bdf8', '#818cf8'],
-          borderRadius: 8
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: {
-            beginAtZero: true,
-            grid: { color: 'rgba(255, 255, 255, 0.05)' }
-          },
-          x: {
-            grid: { display: false }
-          }
-        }
-      }
-    });
-
-    // Gráfico Doughnut: Competências Analíticas
-    const ctxPie = document.getElementById('chart2').getContext('2d');
-    const chart2 = new Chart(ctxPie, {
-      type: 'doughnut',
-      data: {
-        labels: ['Resolução de Problemas', 'Modelagem & SQL', 'Comunicação / Inglês Fluente', 'Excel & BI'],
-        datasets: [{
-          data: [35, 25, 20, 20],
-          backgroundColor: ['#38bdf8', '#818cf8', '#34d399', '#64748b'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { position: 'bottom' }
-        }
-      }
-    });
-
-    // Filtros Interativos dos Gráficos com Som
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        sound.playSwitch();
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-
-        const filter = e.target.getAttribute('data-filter');
-        if (filter === 'sales') {
-          chart1.data.datasets[0].data = [60, 15, 5];
-          chart2.data.datasets[0].data = [40, 20, 20, 20];
-        } else if (filter === 'perf') {
-          chart1.data.datasets[0].data = [30, 8, 2];
-          chart2.data.datasets[0].data = [45, 25, 15, 15];
-        } else {
-          chart1.data.datasets[0].data = [45, 12, 4];
-          chart2.data.datasets[0].data = [35, 25, 20, 20];
-        }
-        chart1.update();
-        chart2.update();
+      document.querySelectorAll('a, button, .interactive-card, .tool-card, .badge, .timeline-content, .code-tab-btn, .faq-question').forEach(el => {
+        el.addEventListener('mouseenter', () => sfx.playHover());
+        el.addEventListener('click', () => sfx.playClick());
       });
     });
 
+    /* ==========================================================
+       2. CALCULADORA INTERATIVA DE EFICIÊNCIA & ROI
+       ========================================================== */
+    const sliderHours = document.getElementById('slider-hours');
+    const sliderRate = document.getElementById('slider-rate');
+    const hoursValText = document.getElementById('hours-val');
+    const rateValText = document.getElementById('rate-val');
+    const calcMoney = document.getElementById('calc-money');
+    const calcHoursSaved = document.getElementById('calc-hours-saved');
+
+    function updateCalculator() {
+      if (!sliderHours || !sliderRate) return;
+      const hours = parseInt(sliderHours.value);
+      const rate = parseInt(sliderRate.value);
+
+      hoursValText.innerText = `${hours} horas`;
+      rateValText.innerText = `R$ ${rate} / hora`;
+
+      // Automação reduz 80% do tempo manual (48 semanas/ano)
+      const hoursSavedPerYear = Math.round(hours * 0.8 * 48);
+      const moneySavedPerYear = hoursSavedPerYear * rate;
+
+      if (calcHoursSaved) calcHoursSaved.innerText = hoursSavedPerYear.toLocaleString('pt-BR');
+      if (calcMoney) calcMoney.innerText = `R$ ${moneySavedPerYear.toLocaleString('pt-BR')}`;
+    }
+
+    sliderHours?.addEventListener('input', updateCalculator);
+    sliderRate?.addEventListener('input', updateCalculator);
+    updateCalculator();
 
     /* ==========================================================
-       4. ANIMAÇÃO DE ROLAGEM NAS BARRAS DE HABILIDADES
+       3. ABAS DA SEÇÃO "INSPECIONE MEU CÓDIGO"
        ========================================================== */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const fills = entry.target.querySelectorAll('.progress-fill');
-          fills.forEach(fill => {
-            fill.style.width = fill.getAttribute('data-width');
+    document.querySelectorAll('.code-tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetCode = btn.getAttribute('data-code');
+        document.getElementById(targetCode)?.classList.add('active');
+      });
+    });
+
+    /* ==========================================================
+       4. ACORDEÃO INTERATIVO DO FAQ DE RECRUTADORES
+       ========================================================== */
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        parent.classList.toggle('active');
+      });
+    });
+
+    /* ==========================================================
+       5. FUNDO CANVAS INTERATIVO (REDE DE DADOS)
+       ========================================================== */
+    try {
+      const canvas = document.getElementById('canvas-background');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        particles = [];
+        const count = Math.min(Math.floor((width * height) / 14000), 65);
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            radius: Math.random() * 2 + 1
           });
         }
-      });
-    }, { threshold: 0.2 });
+      }
 
-    observer.observe(document.getElementById('ferramentas'));
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          let p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
 
+          if (mouse.x && mouse.y) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            if (Math.sqrt(dx*dx + dy*dy) < mouse.radius) {
+              p.x -= dx * 0.02;
+              p.y -= dy * 0.02;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            let p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(56, 189, 248, ${0.16 * (1 - dist / 115)})`;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    } catch(e) {}
 
     /* ==========================================================
-       5. SISTEMA DE TRADUÇÃO INSTANTÂNEA (PT / EN)
+       6. GRÁFICOS INTERATIVOS (4 DASHBOARDS CHART.JS)
+       ========================================================== */
+    window.addEventListener('load', () => {
+      try {
+        if (typeof Chart === 'undefined') return;
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const ctxBar = document.getElementById('chart1').getContext('2d');
+        const chart1 = new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: ['Manual', 'Python/SQL', 'Otimizado'],
+            datasets: [{
+              label: 'Horas Gastas na Rotina',
+              data: [45, 12, 4],
+              backgroundColor: ['#334155', '#38bdf8', '#818cf8'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        const ctxPie = document.getElementById('chart2').getContext('2d');
+        const chart2 = new Chart(ctxPie, {
+          type: 'doughnut',
+          data: {
+            labels: ['Resolução de Problemas', 'Modelagem SQL', 'Inglês / Comunicação', 'Excel & BI'],
+            datasets: [{
+              data: [35, 25, 20, 20],
+              backgroundColor: ['#38bdf8', '#818cf8', '#34d399', '#64748b'],
+              borderWidth: 0
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const ctxLine = document.getElementById('chart3').getContext('2d');
+        const chart3 = new Chart(ctxLine, {
+          type: 'line',
+          data: {
+            labels: ['Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'],
+            datasets: [{
+              label: 'Ganho de Produtividade (%)',
+              data: [10, 25, 45, 65, 80, 92],
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.1)',
+              fill: true,
+              tension: 0.35,
+              pointBackgroundColor: '#818cf8'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        const ctxRadar = document.getElementById('chart4').getContext('2d');
+        const chart4 = new Chart(ctxRadar, {
+          type: 'radar',
+          data: {
+            labels: ['Lógica & Algoritmos', 'SQL & Modelagem', 'Comunicação Global', 'Python Scripting', 'BI & Reports', 'Resiliência sob Pressão'],
+            datasets: [{
+              label: 'Nível de Proficiência',
+              data: [90, 85, 95, 85, 90, 95],
+              backgroundColor: 'rgba(129, 140, 248, 0.25)',
+              borderColor: '#818cf8',
+              pointBackgroundColor: '#38bdf8'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              r: {
+                angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                pointLabels: { color: '#94a3b8', font: { size: 11 } },
+                ticks: { display: false, beginAtZero: true, max: 100 }
+              }
+            }
+          }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+
+            const filter = e.target.getAttribute('data-filter');
+            if (filter === 'sales') {
+              chart1.data.datasets[0].data = [60, 15, 5];
+              chart2.data.datasets[0].data = [40, 20, 20, 20];
+              chart3.data.datasets[0].data = [15, 30, 50, 70, 85, 95];
+            } else if (filter === 'perf') {
+              chart1.data.datasets[0].data = [30, 8, 2];
+              chart2.data.datasets[0].data = [45, 25, 15, 15];
+              chart3.data.datasets[0].data = [20, 40, 60, 80, 90, 98];
+            } else {
+              chart1.data.datasets[0].data = [45, 12, 4];
+              chart2.data.datasets[0].data = [35, 25, 20, 20];
+              chart3.data.datasets[0].data = [10, 25, 45, 65, 80, 92];
+            }
+            chart1.update();
+            chart2.update();
+            chart3.update();
+          });
+        });
+      } catch(e) {}
+    });
+
+    /* ==========================================================
+       7. ANIMAÇÃO DE ROLAGEM NAS BARRAS
+       ========================================================== */
+    try {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.progress-fill').forEach(fill => {
+              fill.style.width = fill.getAttribute('data-width');
+            });
+          }
+        });
+      }, { threshold: 0.15 });
+      const ferramentasSec = document.getElementById('ferramentas');
+      if (ferramentasSec) observer.observe(ferramentasSec);
+    } catch(e) {}
+
+    /* ==========================================================
+       8. SISTEMA DE TRADUÇÃO INSTANTÂNEA PT / EN COMPLETO
        ========================================================== */
     let currentLang = 'PT';
-
     const translations = {
       PT: {
-        navAbout: "Sobre & Trajetória",
-        navDash: "Dashboards & Relatórios",
-        navTools: "Ferramentas Técnicas",
-        navContact: "Contato",
+        navAbout: "Diferenciais", navHistory: "Minha História", navCode: "Inspeção de Código", navDash: "Dashboards", navTools: "Ferramentas", navFaq: "FAQ Recrutadores", navContact: "Contato",
         heroBadge: "Disponível para Estágio • Júnior • Entry Level",
         tooltipTitle: "Pronto para gerar valor!",
         tooltipText: "Perfil com adaptabilidade internacional, raciocínio rápido e foco em resolver problemas analíticos de ponta a ponta.",
-        heroTitle: "Calebe Ferreira",
-        heroSubtitle: "Data & Analytics Problem Solver",
+        heroTitle: "Calebe Ferreira", heroSubtitle: "Data & Analytics Problem Solver",
         heroDesc: "Mais do que utilizar ferramentas específicas, meu foco é resolver problemas complexos de negócios. Transformo dados brutos em inteligência estratégica, identificando gargalos e gerando eficiência analítica para a sua empresa.",
-        btnAbout: "Conheça Minha Trajetória",
-        btnContact: "Entrar em Contato",
-        aboutTitle: "Minha Trajetória & Diferenciais",
-        aboutSub: "Uma jornada guiada por desafios práticos, vivência multicultural e resiliência algorítmica.",
-        card1Title: "Inglês Fluente & Vivência Global",
-        card1Desc: "Morei por mais de 5 anos entre Portugal e Reino Unido. Essa vivência me conferiu fluência em inglês (acento britânico) e extrema facilidade para comunicação clara em equipes internacionais e multiculturais.",
-        card2Title: "Lógica em Jogos & Destaque Escolar",
-        card2Desc: "Estudei desenvolvimento de jogos em faculdade britânica e cursei programação lógica (Construct e C#). Destaque em criatividade algorítmica e resolução de quebra-cabeças lógicos desde a escola no exterior.",
-        card3Title: "12º Lugar • Maratona Uberhub",
-        card3Desc: "Em competição de alta intensidade com mais de 200 participantes, fiquei em 12º lugar no desafio de resolução lógica de problemas. Prova real da capacidade de pensar rápido sob pressão.",
-        card4Title: "Google Data Analytics Professional",
-        card4Desc: "Formação aprofundada nas melhores práticas de dados da indústria: tratamento, estatística, visualização e resposta a problemas de negócios utilizando metodologias de padrão global.",
-        dashTitle: "Dashboards & Relatórios Interativos",
-        dashSub: "Experimente interagir com gráficos em tempo real, simulando painéis gerenciais no estilo Power BI e Looker Studio.",
-        filterAll: "Geral • Todos os Setores",
-        filterSales: "Otimização de Processos",
-        filterPerf: "Resolução de Gargalos",
-        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Tempo de Análise (Horas/Mês)",
-        chart2Title: "<i class='fa-solid fa-chart-pie'></i> Competências Aplicadas (%)",
-        toolsTitle: "Minhas Ferramentas Técnicas",
-        toolsSub: "As tecnologias que utilizo como alavanca para entregar soluções estruturadas para o negócio.",
+        btnAbout: "Conheça Minha Trajetória", btnCode: "Ver Código em Ação", btnContact: "Entrar em Contato",
+        stat1Text: "Anos de Vivência Internacional (Europa)", stat2Text: "Lugar na Maratona de Lógica Uberhub (200+ Pessoas)", stat3Text: "Foco Diário em Solução de Problemas com Dados", stat4Text: "Formação Profissional em Data Analytics",
+        aboutTitle: "Meus Diferenciais no Negócio", aboutSub: "Como minhas habilidades técnicas e interpessoais resolvem desafios reais de empresas modernas.",
+        card1Title: "Inglês Fluente & Comunicação Global", card1Desc: "Morei 1 ano e meio em Portugal e 3 anos e meio na Inglaterra. Desenvolvi fluência natural com sotaque britânico, habilidade multicultural e comunicação extremamente clara com equipes diversas e partes interessadas (stakeholders).",
+        card2Title: "Lógica de Jogos para Solução Analítica", card2Desc: "Estudei programação de jogos em faculdade britânica e cursei lógica em Construct 3 e C# no Unity. Essa base ensina a decompor problemas complexos e encontrar erros de lógica com rapidez e precisão matemática.",
+        card3Title: "12º Lugar • Maratona Uberhub", card3Desc: "Em uma maratona de alto nível com mais de 200 participantes no curso de 1 mês da Uberhub, conquistei a 12ª posição resolvendo problemas lógicos sob pressão extrema — provando agilidade mental e resiliência.",
+        card4Title: "Google Data Analytics Professional", card4Desc: "Aprofundamento diário e estruturado nas metodologias mais utilizadas mundialmente para limpeza, exploração, visualização e resposta a perguntas críticas de negócio com dados confiáveis.",
+        historyTitle: "Minha História & Trajetória", historySub: "De experiências internacionais até a consolidação técnica em Análise de Dados e Analytics Engineering.",
+        time1Title: "Imersão em Portugal & Adaptabilidade", time1Desc: "Vivi por um ano e meio em Portugal, onde aprendi a socializar com pessoas de culturas diferentes, gerenciar adaptação a novos ecossistemas e desenvolver autonomia vivendo longe da zona de conforto.",
+        time2Title: "Fluência Britânica & College of Games", time2Desc: "Residi na Inglaterra por três anos e meio, alcançando fluência plena no idioma inglês com pronúncia britânica. Completei certificado em estudos de jogos no college britânico e dominei lógica algorítmica.",
+        time3Title: "Construct 3 & C# no Unity", time3Desc: "Durante um ano intensivo, dediquei-me ao estudo de lógica de programação no Construct 3 e autodidatismo em C# para Unity, moldando um pensamento analítico focado no comportamento de variáveis e performance.",
+        time4Title: "Maratona de Problem Solving", time4Desc: "Conclui curso intensivo de 1 mês na Uberhub com foco em resolução prática de problemas, superando mais de 180 programadores em maratona técnica e garantindo certificado de excelência.",
+        time5Title: "Imersão Total: Python, SQL & BI", time5Desc: "Atualmente, dedico de 5 a 6 horas diárias de estudo focados na estruturação de pipelines, consultas SQL avançadas, scripts Python analíticos e visualização em Looker Studio e Power BI.",
+        codeTitle: "Inspecione Meu Raciocínio Técnico", codeSub: "Veja como transformo problemas reais de empresas em código SQL limpo, automação Python e resultados de negócio.",
+        codeTab1: "SQL: Limpeza & Modelagem", codeTab2: "Python: Automação de Rotina", codeTab3: "SQL: Agregação de KPIs",
+        exp1Title: "<i class='fa-solid fa-lightbulb'></i> Por que esse código gera valor?",
+        exp1Text: "Dados de vendas do varejo frequentemente chegam com duplicações devido a quedas no sistema e valores nulos. Utilizando <strong>CTEs (Common Table Expressions)</strong> e <strong>Window Functions</strong> (`ROW_NUMBER`), garanto que cada pedido seja contado apenas uma vez, eliminando inflação artificial de receita nas métricas da diretoria.",
+        exp1Roi: "<i class='fa-solid fa-check'></i> Impacto: 100% de precisão nos relatórios financeiros.",
+        exp2Title: "<i class='fa-solid fa-lightbulb'></i> Por que esse código gera valor?",
+        exp2Text: "Muitas equipes perdem horas semanais baixando arquivos CSV e copiando para o Excel. Criei um script Python agendado que extrai os dados via API, remove automaticamente valores discrepantes (outliers que distorcem médias) e atualiza o banco de dados que alimenta os painéis de BI.",
+        exp2Roi: "<i class='fa-solid fa-check'></i> Impacto: Economia de 15h operacionais/mês por analista.",
+        exp3Title: "<i class='fa-solid fa-lightbulb'></i> Por que esse código gera valor?",
+        exp3Text: "Uma consulta SQL concisa que revela imediatamente quais regiões têm clientes com maior risco de cancelamento (Churn > 90 dias inativos). Isso permite que a equipe de Marketing tome ações preventivas de retenção antes do cliente abandonar a marca.",
+        exp3Roi: "<i class='fa-solid fa-check'></i> Impacto: Identificação acionável de receita em risco.",
+        calcTitle: "Simulador: Quanto minha automação economiza para sua empresa?",
+        calcSub: "Arraste os seletores abaixo e veja o impacto financeiro e de tempo de substituir planilhas manuais por rotinas Python/SQL.",
+        slider1Label: "Horas gastas em planilhas/semana:", slider2Label: "Custo médio por hora da equipe:",
+        calcNote: "* Baseado em uma automação que reduz 80% do tempo gasto em tarefas operacionais manuais.",
+        calcResultHeader: "ECONOMIA ANUAL ESTIMADA", calcHoursText: "horas operacionais liberadas/ano", calcBtn: "Quero esse ganho de eficiência",
+        dashTitle: "Dashboards & Relatórios Interativos", dashSub: "Experimente interagir com gráficos em tempo real, simulando painéis gerenciais no estilo Power BI e Looker Studio.",
+        filterAll: "Geral • Todos os Setores", filterSales: "Otimização de Processos", filterPerf: "Resolução de Gargalos",
+        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Tempo de Análise (Horas/Mês)", chart2Title: "<i class='fa-solid fa-chart-pie'></i> Competências Aplicadas (%)",
+        chart3Title: "<i class='fa-solid fa-chart-line'></i> Simulação de Ganho de Eficiência (%)", chart4Title: "<i class='fa-solid fa-bullseye'></i> Perfil Analítico 360º",
+        toolsTitle: "Minhas Ferramentas Técnicas", toolsSub: "As tecnologias que utilizo como alavanca para entregar soluções estruturadas para o negócio.",
         toolExcelDesc: "Tabelas dinâmicas, PROCV/XLOOKUP, fórmulas avançadas e modelagem rápida de dados.",
         toolBiDesc: "Criação de dashboards visuais interativos na nuvem com relatórios claros para gestores.",
         toolPyDesc: "Tratamento de dados, automação de tarefas repetitivas, Pandas e desenvolvimento de scripts limpos.",
         toolSqlDesc: "Consultas, JOINs, agregação e extração de insights de bancos de dados relacionais.",
-        contactTitle: "Vamos Resolver Problemas Juntos?",
-        contactSub: "Sua empresa precisa de alguém adaptável, com inglês fluente e foco em dados? Envie um e-mail abaixo!",
-        formNameLabel: "Seu Nome",
-        formEmailLabel: "Seu E-mail Corporativo ou Pessoal",
-        formMsgLabel: "Como posso ajudar sua equipe?",
-        formBtn: "Enviar Mensagem Direta",
+        toolLangDesc: "Comunicação multicultural nativa adquirida em 5 anos vivendo entre Reino Unido e Portugal.",
+        toolLogicDesc: "Base de lógica adquirida com programação para jogos (Construct 3 e C#) e Maratona Uberhub.",
+        faqTitle: "Perguntas Frequentes de Recrutadores", faqSub: "Respostas diretas sobre minha transição, metodologia de trabalho e valor estratégico para sua equipe.",
+        faq1Q: "Por que alguém com background em jogos é excelente em Análise de Dados?",
+        faq1A: "O desenvolvimento de jogos exige uma precisão algorítmica rigorosa: cada frame, variável e colisão depende de lógica matemática e performance. Ao aplicar essa mentalidade em Análise de Dados e Analytics Engineering, consigo rastrear bugs em pipelines SQL ou Python e otimizar rotinas de ETL com velocidade superior.",
+        faq2Q: "Qual a sua rotina atual de estudos e disponibilidade de contratação?",
+        faq2A: "Atualmente dedico de 5 a 6 horas diárias de foco ininterrupto em Python, SQL e BI, além de avançar no Certificado Profissional de Data Analytics do Google. Estou 100% disponível para início imediato em posições de estágio, júnior ou entry-level em formato remoto ou híbrido.",
+        faq3Q: "Como o inglês fluente britânico ajuda na prática em uma equipe de Dados?",
+        faq3A: "A documentação técnica das maiores ferramentas do mundo e as melhores referências da indústria estão em inglês. Além de ler e escrever com fluência nativa, minha vivência de 5 anos na Europa garante que posso conduzir apresentações de relatórios para diretoria estrangeira sem barreiras idiomáticas.",
+        faq4Q: "O que significou o 12º lugar na Maratona de Problem Solving da Uberhub?",
+        faq4A: "Foi um desafio técnico intensivo em um ecossistema competitivo com mais de 200 participantes. Terminar em 12º lugar provou minha capacidade de raciocinar com agilidade, manter a compostura sob limite de tempo e entregar soluções lógicas funcionais.",
+        contactTitle: "Vamos Resolver Problemas Juntos?", contactSub: "Sua empresa precisa de alguém adaptável, com inglês fluente e foco em dados? Envie um e-mail abaixo!",
+        formNameLabel: "Seu Nome", formEmailLabel: "Seu E-mail Corporativo ou Pessoal", formMsgLabel: "Como posso ajudar sua equipe?", formBtn: "Enviar Mensagem Direta",
         footerText: "Desenvolvido com foco em lógica, dados e valor de negócio."
       },
       EN: {
-        navAbout: "About & Journey",
-        navDash: "Dashboards & Reports",
-        navTools: "Technical Tools",
-        navContact: "Contact",
+        navAbout: "Core Strengths", navHistory: "My Story", navCode: "Code Inspector", navDash: "Dashboards", navTools: "Toolkit", navFaq: "Recruiter FAQ", navContact: "Contact",
         heroBadge: "Available for Internship • Junior • Entry Level",
         tooltipTitle: "Ready to add instant value!",
         tooltipText: "Professional with international adaptability, fast logic skills, and a focus on solving end-to-end analytical problems.",
-        heroTitle: "Calebe Ferreira",
-        heroSubtitle: "Data & Analytics Problem Solver",
+        heroTitle: "Calebe Ferreira", heroSubtitle: "Data & Analytics Problem Solver",
         heroDesc: "More than just using specific tools, my focus is solving complex business challenges. I transform raw data into strategic intelligence, identifying bottlenecks and creating analytical efficiency for your company.",
-        btnAbout: "Explore My Journey",
-        btnContact: "Get in Touch",
-        aboutTitle: "My Journey & Core Strengths",
-        aboutSub: "A career path driven by real-world challenges, multicultural communication, and algorithmic resilience.",
-        card1Title: "Fluent English & Global Experience",
-        card1Desc: "Lived for over 5 years across Portugal and the UK. This experience gave me British-accented English fluency and natural ease for clear communication within diverse, international teams.",
-        card2Title: "Game Logic & Academic Excellence",
-        card2Desc: "Studied game development at a UK college and completed logic programming courses (Construct & C#). Consistently praised for algorithmic creativity and problem-solving since school abroad.",
-        card3Title: "12th Place • Uberhub Marathon",
-        card3Desc: "In a high-intensity logic competition against over 200 participants, I secured 12th place in problem resolution. A testament to rapid thinking under pressure.",
-        card4Title: "Google Data Analytics Professional",
-        card4Desc: "In-depth training in industry-standard data practices: cleaning, statistics, visualization, and answering critical business questions using globally recognized methodologies.",
-        dashTitle: "Interactive Dashboards & Reports",
-        dashSub: "Interact with real-time charts simulating management dashboards in Power BI and Looker Studio style.",
-        filterAll: "General • All Sectors",
-        filterSales: "Process Optimization",
-        filterPerf: "Bottleneck Resolution",
-        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Analysis Time (Hours/Month)",
-        chart2Title: "<i class='fa-solid fa-chart-pie'></i> Applied Competencies (%)",
-        toolsTitle: "My Technical Toolkit",
-        toolsSub: "The technologies I leverage to deliver structured, high-value solutions for business.",
+        btnAbout: "Explore My Journey", btnCode: "See Code in Action", btnContact: "Get in Touch",
+        stat1Text: "Years of International Living (Europe)", stat2Text: "Place in Uberhub Logic Marathon (200+ People)", stat3Text: "Daily Focus on Solving Problems with Data", stat4Text: "Professional Certificate in Data Analytics",
+        aboutTitle: "My Business Strengths", aboutSub: "How my technical and interpersonal skills solve real-world challenges for modern companies.",
+        card1Title: "Fluent English & Global Communication", card1Desc: "Lived 1.5 years in Portugal and 3.5 years in the UK. Developed natural British-accented fluency, multicultural adaptability, and extremely clear communication with diverse teams and stakeholders.",
+        card2Title: "Game Logic Applied to Analytics", card2Desc: "Studied game development at a UK college and completed logic programming courses (Construct 3 & C# in Unity). This foundation teaches how to break down complex problems and debug logic errors with mathematical speed.",
+        card3Title: "12th Place • Uberhub Marathon", card3Desc: "In a high-intensity logic competition with over 200 participants during a 1-month Uberhub course, I achieved 12th place by solving logic problems under extreme pressure—proving mental agility and resilience.",
+        card4Title: "Google Data Analytics Professional", card4Desc: "Daily structured training in globally recognized methodologies for data cleaning, exploration, visualization, and answering critical business questions with reliable data.",
+        historyTitle: "My History & Background", historySub: "From international life experiences to technical consolidation in Data Analytics and Analytics Engineering.",
+        time1Title: "Immersion in Portugal & Adaptability", time1Desc: "Lived for a year and a half in Portugal, learning how to socialize across different cultures, manage adaptation to new ecosystems, and develop strong autonomy outside my comfort zone.",
+        time2Title: "British Fluency & UK College of Games", time2Desc: "Lived in England for three and a half years, achieving full English fluency with a British accent. Completed a Games Studies certificate at a UK college and mastered algorithmic logic.",
+        time3Title: "Construct 3 & C# in Unity", time3Desc: "During an intensive year, I dedicated myself to programming logic in Construct 3 and self-taught C# in Unity, shaping an analytical mindset focused on variable behavior and performance.",
+        time4Title: "Problem Solving Marathon", time4Desc: "Completed an intensive 1-month problem-solving course at Uberhub, surpassing over 180 developers in a technical logic marathon and earning an award of excellence.",
+        time5Title: "Daily Immersion: Python, SQL & BI", time5Desc: "Currently dedicating 5 to 6 hours daily to studying data pipeline structuring, advanced SQL queries, analytical Python scripting, and visualization in Looker Studio and Power BI.",
+        codeTitle: "Inspect My Technical Reasoning", codeSub: "See how I turn real business problems into clean SQL code, Python automation, and executive results.",
+        codeTab1: "SQL: Cleaning & Modeling", codeTab2: "Python: Routine Automation", codeTab3: "SQL: KPI Aggregation",
+        exp1Title: "<i class='fa-solid fa-lightbulb'></i> Why does this code add value?",
+        exp1Text: "Retail sales data often arrives with duplicates from server drops and null fields. By leveraging <strong>CTEs (Common Table Expressions)</strong> and <strong>Window Functions</strong> (`ROW_NUMBER`), I ensure every order is counted exactly once, preventing artificial revenue inflation in executive reports.",
+        exp1Roi: "<i class='fa-solid fa-check'></i> Business Impact: 100% data accuracy in financial reporting.",
+        exp2Title: "<i class='fa-solid fa-lightbulb'></i> Why does this code add value?",
+        exp2Text: "Many teams waste weekly hours manually downloading CSVs and copying into Excel. I built a scheduled Python script that extracts data via API, automatically cleans statistical outliers that distort averages, and pushes directly to the BI database.",
+        exp2Roi: "<i class='fa-solid fa-check'></i> Business Impact: Saves 15 operational hours/month per analyst.",
+        exp3Title: "<i class='fa-solid fa-lightbulb'></i> Why does this code add value?",
+        exp3Text: "A concise SQL query that instantly reveals which regions have high-risk churn customers (>90 days inactive). This allows Marketing teams to deploy proactive retention campaigns before customers drop off.",
+        exp3Roi: "<i class='fa-solid fa-check'></i> Business Impact: Actionable identification of at-risk revenue.",
+        calcTitle: "Simulator: How much does automation save your company?",
+        calcSub: "Drag the sliders below to see the time and financial impact of replacing manual spreadsheets with Python/SQL routines.",
+        slider1Label: "Hours spent on spreadsheets/week:", slider2Label: "Team's average hourly cost:",
+        calcNote: "* Based on automation reducing 80% of time spent on manual operational tasks.",
+        calcResultHeader: "ESTIMATED ANNUAL SAVINGS", calcHoursText: "operational hours freed/year", calcBtn: "I want this efficiency boost",
+        dashTitle: "Interactive Dashboards & Reports", dashSub: "Interact with real-time charts simulating management dashboards in Power BI and Looker Studio style.",
+        filterAll: "General • All Sectors", filterSales: "Process Optimization", filterPerf: "Bottleneck Resolution",
+        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Analysis Time (Hours/Month)", chart2Title: "<i class='fa-solid fa-chart-pie'></i> Applied Competencies (%)",
+        chart3Title: "<i class='fa-solid fa-chart-line'></i> Efficiency Gain Simulation (%)", chart4Title: "<i class='fa-solid fa-bullseye'></i> 360º Analytical Profile",
+        toolsTitle: "My Technical Toolkit", toolsSub: "The technologies I leverage to deliver structured, high-value solutions for business.",
         toolExcelDesc: "Pivot tables, VLOOKUP/XLOOKUP, advanced formulas, and rapid data modeling.",
         toolBiDesc: "Building interactive cloud visual dashboards with clear executive reports.",
         toolPyDesc: "Data wrangling, automation of repetitive tasks, Pandas, and clean script development.",
         toolSqlDesc: "Queries, JOINs, aggregations, and extracting actionable insights from relational databases.",
-        contactTitle: "Let's Solve Problems Together?",
-        contactSub: "Looking for someone adaptable, fluent in English, and data-driven? Drop an email below!",
-        formNameLabel: "Your Name",
-        formEmailLabel: "Your Business or Personal Email",
-        formMsgLabel: "How can I help your team?",
-        formBtn: "Send Direct Message",
+        toolLangDesc: "Native multicultural communication acquired through 5 years living across the UK and Portugal.",
+        toolLogicDesc: "Logic foundation built through game programming (Construct 3 & C#) and the Uberhub Marathon.",
+        faqTitle: "Frequently Asked Recruiter Questions", faqSub: "Direct answers about my transition, work methodology, and strategic value to your team.",
+        faq1Q: "Why is someone with a game development background great for Data Analytics?",
+        faq1A: "Game development requires strict algorithmic precision: every frame, variable, and collision depends on mathematical logic and performance. Applying this mindset to Data Analytics and Analytics Engineering allows me to debug SQL or Python pipelines and optimize ETL routines with superior speed.",
+        faq2Q: "What is your current study routine and hiring availability?",
+        faq2A: "I currently dedicate 5 to 6 hours daily to uninterrupted study in Python, SQL, and BI, while advancing in the Google Data Analytics Professional Certificate. I am 100% available for immediate start in internship, junior, or entry-level roles remotely or hybrid.",
+        faq3Q: "How does fluent British English help in a practical Data team?",
+        faq3A: "The technical documentation of major global tools and industry benchmarks are all in English. Beyond reading and writing with native fluency, my 5 years living in Europe ensure I can lead data presentations for international executives without language barriers.",
+        faq4Q: "What did 12th place in the Uberhub Problem Solving Marathon represent?",
+        faq4A: "It was an intensive technical challenge in a competitive environment of over 200 developers. Finishing 12th proved my ability to think fast, remain composed under strict deadlines, and deliver functional logical solutions.",
+        contactTitle: "Let's Solve Problems Together?", contactSub: "Looking for someone adaptable, fluent in English, and data-driven? Drop an email below!",
+        formNameLabel: "Your Name", formEmailLabel: "Your Business or Personal Email", formMsgLabel: "How can I help your team?", formBtn: "Send Direct Message",
         footerText: "Developed with a focus on logic, data, and business value."
       }
     };
 
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      sound.playSwitch();
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
       currentLang = currentLang === 'PT' ? 'EN' : 'PT';
       document.getElementById('lang-text').innerText = currentLang === 'PT' ? 'EN / PT' : 'PT / EN';
-
       const dict = translations[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
+        if (dict[key]) el.innerHTML = dict[key];
       });
     });
   </script>
