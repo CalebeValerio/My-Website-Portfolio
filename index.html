@@ -1,589 +1,1179 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calebe Ferreira | Data & Problem Solver</title>
-    
-    <!-- Fontes do Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    
-    <!-- Ícones FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Chart.js para os Dashboards Interativos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
-    <!-- Tone.js para Efeitos Sonoros -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calebe Ferreira | Data & Analytics Problem Solver</title>
+  
+  <!-- Fontes e Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <style>
-        :root {
-            --bg-color: #0b0f19;
-            --surface-color: rgba(20, 27, 45, 0.6);
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent: #ff0844;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --glass-bg: rgba(11, 15, 25, 0.7);
-        }
+  <style>
+    :root {
+      --bg-primary: #0a0f1d;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-secondary: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-light);
-            overflow-x: hidden;
-            line-height: 1.6;
-            cursor: default;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Notificação de Som */
-        #audio-toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: #000;
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            z-index: 9999;
-            box-shadow: 0 5px 20px rgba(0,242,254,0.4);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            pointer-events: none;
-        }
-        #audio-toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        /* BACKGROUND ANIMADO (Canvas) */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background: radial-gradient(circle at center, #111827 0%, #0b0f19 100%);
-        }
+    /* Fundo Interativo (Canvas) */
+    #canvas-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
 
-        /* ANIMAÇÕES DE SCROLL (REVEAL) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px) scale(0.95);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
+    /* Navegação */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        /* NAVEGAÇÃO */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--glass-bg);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-        }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            text-decoration: none;
-            background: linear-gradient(90deg, #fff, var(--primary), var(--secondary), #fff);
-            background-size: 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradient-text 4s infinite linear;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.5px;
+    }
 
-        .logo:hover { transform: scale(1.05); }
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        @keyframes gradient-text {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
-        }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            list-style: none;
-        }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
 
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.3s, transform 0.2s;
-            display: inline-block;
-        }
+    .nav-links a:hover {
+      color: var(--accent);
+      text-shadow: 0 0 8px var(--accent-glow);
+    }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            transform: scaleX(0);
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--primary);
-            transform-origin: bottom right;
-            transition: transform 0.3s ease-out;
-        }
+    /* Botão de Tradução */
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
 
-        .nav-links a:hover { 
-            color: var(--primary); 
-            transform: translateY(-2px);
-        }
-        .nav-links a:hover::after {
-            transform: scaleX(1);
-            transform-origin: bottom left;
-        }
+    .lang-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      box-shadow: 0 0 15px var(--accent-glow);
+      transform: scale(1.05);
+    }
 
-        /* Botão Idioma Interativo */
-        .lang-switch {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.05);
-            padding: 8px 15px;
-            border-radius: 30px;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
-        }
-        
-        .lang-switch:hover {
-            transform: scale(1.1);
-            border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-            background: rgba(0,242,254,0.1);
-        }
+    /* Seção Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
-        .lang-switch span {
-            font-size: 0.9rem;
-            font-weight: 700;
-            opacity: 0.4;
-            transition: all 0.3s;
+    /* Badge Interativo com Tooltip */
+    .badge-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
+      color: var(--accent);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s ease;
+      animation: pulseBorder 2.5s infinite;
+    }
+
+    .badge:hover {
+      background: rgba(56, 189, 248, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { border-color: rgba(56, 189, 248, 0.3); }
+      50% { border-color: rgba(56, 189, 248, 0.8); }
+    }
+
+    .badge-tooltip {
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      width: 280px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .badge-wrapper:hover .badge-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: var(--bg-primary);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateY(-3px);
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Seção Sobre Mim & Trajetória */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .interactive-card {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border-color);
+      padding: 2.2rem;
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+      opacity: 0.8;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-glow);
+    }
+
+    .interactive-card i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .interactive-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .interactive-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Badge de destaque Google */
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Seção Dashboards & Reports Interativos */
+    .dashboard-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .chart-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .chart-box h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Seção Ferramentas Técnicas */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 1.8rem;
+      border-radius: 14px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .tool-icon {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .tool-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 10px;
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* Seção Contato */
+    .contact-box {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      transition: all 0.3s;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero { padding-top: 7rem; }
+      .contact-box { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo Interativo -->
+  <canvas id="canvas-background"></canvas>
+
+  <!-- Cabeçalho -->
+  <header>
+    <nav>
+      <a href="#" class="logo">Calebe<span>.Analytics</span></a>
+      <ul class="nav-links">
+        <li><a href="#sobre" class="nav-item" data-i18n="navAbout">Sobre & Trajetória</a></li>
+        <li><a href="#dashboards" class="nav-item" data-i18n="navDash">Dashboards & Relatórios</a></li>
+        <li><a href="#ferramentas" class="nav-item" data-i18n="navTools">Ferramentas Técnicas</a></li>
+        <li><a href="#contato" class="nav-item" data-i18n="navContact">Contato</a></li>
+      </ul>
+      <button id="lang-toggle" class="lang-btn">
+        <i class="fa-solid fa-globe"></i> <span id="lang-text">EN / PT</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Seção Hero -->
+  <section class="hero">
+    <div>
+      <div class="badge-wrapper">
+        <div class="badge">
+          <i class="fa-solid fa-bolt"></i> <span data-i18n="heroBadge">Disponível para Estágio • Júnior • Entry Level</span>
+        </div>
+        <div class="badge-tooltip">
+          <strong data-i18n="tooltipTitle">Pronto para gerar valor!</strong><br>
+          <span data-i18n="tooltipText">Perfil com adaptabilidade internacional, raciocínio rápido e foco em resolver problemas analíticos de ponta a ponta.</span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="gradient-text" data-i18n="heroTitle">Calebe Ferreira</span><br>
+        <span style="font-size: 0.65em; font-weight: 700; color: #cbd5e1;" data-i18n="heroSubtitle">Data & Analytics Problem Solver</span>
+      </h1>
+
+      <p data-i18n="heroDesc">
+        Mais do que utilizar ferramentas específicas, meu foco é resolver problemas complexos de negócios. Transformo dados brutos em inteligência estratégica, identificando gargalos e gerando eficiência analítica para a sua empresa.
+      </p>
+
+      <div class="btn-group">
+        <a href="#sobre" class="btn btn-primary">
+          <i class="fa-solid fa-chart-line"></i> <span data-i18n="btnAbout">Conheça Minha Trajetória</span>
+        </a>
+        <a href="#contato" class="btn btn-outline">
+          <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">Entrar em Contato</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Sobre & Trajetória -->
+  <section id="sobre">
+    <div class="section-header">
+      <h2 data-i18n="aboutTitle">Minha Trajetória & Diferenciais</h2>
+      <p data-i18n="aboutSub">Uma jornada guiada por desafios práticos, vivência multicultural e resiliência algorítmica.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="interactive-card">
+        <i class="fa-solid fa-earth-americas"></i>
+        <h3 data-i18n="card1Title">Inglês Fluente & Vivência Global</h3>
+        <p data-i18n="card1Desc">
+          Morei por mais de 5 anos entre Portugal e Reino Unido. Essa vivência me conferiu fluência em inglês (acento britânico) e extrema facilidade para comunicação clara em equipes internacionais e multiculturais.
+        </p>
+      </div>
+
+      <div class="interactive-card">
+        <i class="fa-solid fa-gamepad"></i>
+        <h3 data-i18n="card2Title">Lógica em Jogos & Destaque Escolar</h3>
+        <p data-i18n="card2Desc">
+          Estudei desenvolvimento de jogos em faculdade britânica e cursei programação lógica (Construct e C#). Destaque em criatividade algorítmica e resolução de quebra-cabeças lógicos desde a escola no exterior.
+        </p>
+      </div>
+
+      <div class="interactive-card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3 data-i18n="card3Title">12º Lugar • Maratona Uberhub</h3>
+        <p data-i18n="card3Desc">
+          Em competição de alta intensidade com mais de 200 participantes, fiquei em 12º lugar no desafio de resolução lógica de problemas. Prova real da capacidade de pensar rápido sob pressão.
+        </p>
+      </div>
+
+      <div class="interactive-card">
+        <div class="google-badge">
+          <i class="fa-brands fa-google"></i> Em Andamento
+        </div>
+        <h3 data-i18n="card4Title">Google Data Analytics Professional</h3>
+        <p data-i18n="card4Desc">
+          Formação aprofundada nas melhores práticas de dados da indústria: tratamento, estatística, visualização e resposta a problemas de negócios utilizando metodologias de padrão global.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Dashboards & Relatórios -->
+  <section id="dashboards">
+    <div class="section-header">
+      <h2 data-i18n="dashTitle">Dashboards & Relatórios Interativos</h2>
+      <p data-i18n="dashSub">Experimente interagir com gráficos em tempo real, simulando painéis gerenciais no estilo Power BI e Looker Studio.</p>
+    </div>
+
+    <div class="dashboard-container">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" data-i18n="filterAll">Geral • Todos os Setores</button>
+        <button class="filter-btn" data-filter="sales" data-i18n="filterSales">Otimização de Processos</button>
+        <button class="filter-btn" data-filter="perf" data-i18n="filterPerf">Resolução de Gargalos</button>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h4 data-i18n="chart1Title"><i class="fa-solid fa-chart-bar"></i> Tempo de Análise (Horas/Mês)</h4>
+          <canvas id="chart1"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4 data-i18n="chart2Title"><i class="fa-solid fa-chart-pie"></i> Competências Aplicadas (%)</h4>
+          <canvas id="chart2"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Ferramentas Técnicas -->
+  <section id="ferramentas">
+    <div class="section-header">
+      <h2 data-i18n="toolsTitle">Minhas Ferramentas Técnicas</h2>
+      <p data-i18n="toolsSub">As tecnologias que utilizo como alavanca para entregar soluções estruturadas para o negócio.</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <i class="fa-solid fa-file-excel tool-icon"></i>
+        <h3>Microsoft Excel</h3>
+        <p data-i18n="toolExcelDesc">Tabelas dinâmicas, PROCV/XLOOKUP, fórmulas avançadas e modelagem rápida de dados.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="95%"></div></div>
+      </div>
+
+      <div class="tool-card">
+        <i class="fa-solid fa-chart-line tool-icon"></i>
+        <h3>Looker Studio & Power BI</h3>
+        <p data-i18n="toolBiDesc">Criação de dashboards visuais interativos na nuvem com relatórios claros para gestores.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+      </div>
+
+      <div class="tool-card">
+        <i class="fa-brands fa-python tool-icon"></i>
+        <h3>Python (Automação & Lógica)</h3>
+        <p data-i18n="toolPyDesc">Tratamento de dados, automação de tarefas repetitivas, Pandas e desenvolvimento de scripts limpos.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+      </div>
+
+      <div class="tool-card">
+        <i class="fa-solid fa-database tool-icon"></i>
+        <h3>SQL & Estruturação</h3>
+        <p data-i18n="toolSqlDesc">Consultas, JOINs, agregação e extração de insights de bancos de dados relacionais.</p>
+        <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Contato -->
+  <section id="contato">
+    <div class="section-header">
+      <h2 data-i18n="contactTitle">Vamos Resolver Problemas Juntos?</h2>
+      <p data-i18n="contactSub">Sua empresa precisa de alguém adaptável, com inglês fluente e foco em dados? Envie um e-mail abaixo!</p>
+    </div>
+
+    <div class="contact-box">
+      <!-- Envio grátis e nativo configurado para calebeferreira00111@gmail.com -->
+      <form action="https://formsubmit.co/calebeferreira00111@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Novo contato pelo Site Portfólio - Calebe!">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="input-group">
+          <label for="name" data-i18n="formNameLabel">Seu Nome</label>
+          <input type="text" id="name" name="name" placeholder="Ex: Maria Souza" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email" data-i18n="formEmailLabel">Seu E-mail Corporativo ou Pessoal</label>
+          <input type="email" id="email" name="email" placeholder="email@empresa.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="message" data-i18n="formMsgLabel">Como posso ajudar sua equipe?</label>
+          <textarea id="message" name="message" placeholder="Escreva sobre a oportunidade, estágio ou projeto..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-envelope"></i> <span data-i18n="formBtn">Enviar Mensagem Direta</span>
+        </button>
+      </form>
+
+      <div class="social-links">
+        <a href="https://linkedin.com/in/seu-perfil" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/seu-perfil" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:calebeferreira00111@gmail.com" title="E-mail direto"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2026 Calebe Ferreira • <span data-i18n="footerText">Desenvolvido com foco em lógica, dados e valor de negócio.</span></p>
+  </footer>
+
+  <!-- SCRIPT INTEGRADO: ÁUDIO, CANVAS, CHARTS E TRADUÇÃO -->
+  <script>
+    /* ==========================================================
+       1. SISTEMA DE ÁUDIO REAL (WEB AUDIO API - ZERO ARQUIVOS)
+       ========================================================== */
+    class SoundManager {
+      constructor() {
+        this.ctx = null;
+        this.initialized = false;
+      }
+
+      init() {
+        if (!this.initialized) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.ctx = new AudioContextClass();
+            this.initialized = true;
+          }
         }
-
-        .lang-switch span.active {
-            opacity: 1;
-            color: var(--primary);
-            text-shadow: 0 0 8px rgba(0,242,254,0.6);
-            transform: scale(1.1);
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
         }
+      }
 
-        /* HERO SECTION */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 5%;
-            position: relative;
-            z-index: 10;
+      playHover() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, this.ctx.currentTime); // D5
+          osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.08); // A5
+          gain.gain.setValueAtTime(0.035, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.08);
+        } catch(e) {}
+      }
+
+      playClick() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(330, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, this.ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.1);
+        } catch(e) {}
+      }
+
+      playSwitch() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(660, this.ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.12);
+        } catch(e) {}
+      }
+    }
+
+    const sound = new SoundManager();
+
+    // Adicionando sons interativos em todos os botões e cards
+    document.querySelectorAll('a, button, .interactive-card, .tool-card, .badge').forEach(el => {
+      el.addEventListener('mouseenter', () => sound.playHover());
+      el.addEventListener('click', () => sound.playClick());
+    });
+
+
+    /* ==========================================================
+       2. FUNDO CANVAS INTERATIVO (REDE DE DADOS FLUTUANTES)
+       ========================================================== */
+    const canvas = document.getElementById('canvas-background');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 140 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.radius = Math.random() * 2 + 1;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > width) this.vx = -this.vx;
+        if (this.y < 0 || this.y > height) this.vy = -this.vy;
+
+        // Efeito com o mouse
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < mouse.radius) {
+          this.x -= dx * 0.02;
+          this.y -= dy * 0.02;
         }
+      }
 
-        .badge-container {
-            position: relative;
-            margin-bottom: 2rem;
-            cursor: crosshair;
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const numParticles = Math.min(Math.floor((width * height) / 14000), 70);
+      for (let i = 0; i < numParticles; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
         }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
 
-        .badge {
-            display: inline-block;
-            background: rgba(0, 242, 254, 0.05);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: 'Space Grotesk', sans-serif;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            letter-spacing: 1px;
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animateCanvas();
+
+
+    /* ==========================================================
+       3. GRÁFICOS INTERATIVOS (CHART.JS)
+       ========================================================== */
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    // Gráfico de Barras: Economia de Tempo/Eficiência
+    const ctxBar = document.getElementById('chart1').getContext('2d');
+    const chart1 = new Chart(ctxBar, {
+      type: 'bar',
+      data: {
+        labels: ['Processo Manual', 'Com Automação Python/SQL', 'Pós-Otimização'],
+        datasets: [{
+          label: 'Horas Gastas na Rotina',
+          data: [45, 12, 4],
+          backgroundColor: ['#334155', '#38bdf8', '#818cf8'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+          },
+          x: {
+            grid: { display: false }
+          }
         }
+      }
+    });
 
-        .badge-container:hover .badge {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.5);
-            background: rgba(0, 242, 254, 0.2);
-            color: #fff;
+    // Gráfico Doughnut: Competências Analíticas
+    const ctxPie = document.getElementById('chart2').getContext('2d');
+    const chart2 = new Chart(ctxPie, {
+      type: 'doughnut',
+      data: {
+        labels: ['Resolução de Problemas', 'Modelagem & SQL', 'Comunicação / Inglês Fluente', 'Excel & BI'],
+        datasets: [{
+          data: [35, 25, 20, 20],
+          backgroundColor: ['#38bdf8', '#818cf8', '#34d399', '#64748b'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
         }
+      }
+    });
 
-        .badge-tooltip {
-            position: absolute;
-            bottom: 150%;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px) scale(0.8);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #000;
-            padding: 0.8rem 1.5rem;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            white-space: nowrap;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            pointer-events: none;
+    // Filtros Interativos dos Gráficos com Som
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        sound.playSwitch();
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+
+        const filter = e.target.getAttribute('data-filter');
+        if (filter === 'sales') {
+          chart1.data.datasets[0].data = [60, 15, 5];
+          chart2.data.datasets[0].data = [40, 20, 20, 20];
+        } else if (filter === 'perf') {
+          chart1.data.datasets[0].data = [30, 8, 2];
+          chart2.data.datasets[0].data = [45, 25, 15, 15];
+        } else {
+          chart1.data.datasets[0].data = [45, 12, 4];
+          chart2.data.datasets[0].data = [35, 25, 20, 20];
         }
+        chart1.update();
+        chart2.update();
+      });
+    });
 
-        .badge-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -8px;
-            border-width: 8px;
-            border-style: solid;
-            border-color: var(--secondary) transparent transparent transparent;
+
+    /* ==========================================================
+       4. ANIMAÇÃO DE ROLAGEM NAS BARRAS DE HABILIDADES
+       ========================================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fills = entry.target.querySelectorAll('.progress-fill');
+          fills.forEach(fill => {
+            fill.style.width = fill.getAttribute('data-width');
+          });
         }
+      });
+    }, { threshold: 0.2 });
 
-        .badge-container:hover .badge-tooltip {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0) scale(1);
+    observer.observe(document.getElementById('ferramentas'));
+
+
+    /* ==========================================================
+       5. SISTEMA DE TRADUÇÃO INSTANTÂNEA (PT / EN)
+       ========================================================== */
+    let currentLang = 'PT';
+
+    const translations = {
+      PT: {
+        navAbout: "Sobre & Trajetória",
+        navDash: "Dashboards & Relatórios",
+        navTools: "Ferramentas Técnicas",
+        navContact: "Contato",
+        heroBadge: "Disponível para Estágio • Júnior • Entry Level",
+        tooltipTitle: "Pronto para gerar valor!",
+        tooltipText: "Perfil com adaptabilidade internacional, raciocínio rápido e foco em resolver problemas analíticos de ponta a ponta.",
+        heroTitle: "Calebe Ferreira",
+        heroSubtitle: "Data & Analytics Problem Solver",
+        heroDesc: "Mais do que utilizar ferramentas específicas, meu foco é resolver problemas complexos de negócios. Transformo dados brutos em inteligência estratégica, identificando gargalos e gerando eficiência analítica para a sua empresa.",
+        btnAbout: "Conheça Minha Trajetória",
+        btnContact: "Entrar em Contato",
+        aboutTitle: "Minha Trajetória & Diferenciais",
+        aboutSub: "Uma jornada guiada por desafios práticos, vivência multicultural e resiliência algorítmica.",
+        card1Title: "Inglês Fluente & Vivência Global",
+        card1Desc: "Morei por mais de 5 anos entre Portugal e Reino Unido. Essa vivência me conferiu fluência em inglês (acento britânico) e extrema facilidade para comunicação clara em equipes internacionais e multiculturais.",
+        card2Title: "Lógica em Jogos & Destaque Escolar",
+        card2Desc: "Estudei desenvolvimento de jogos em faculdade britânica e cursei programação lógica (Construct e C#). Destaque em criatividade algorítmica e resolução de quebra-cabeças lógicos desde a escola no exterior.",
+        card3Title: "12º Lugar • Maratona Uberhub",
+        card3Desc: "Em competição de alta intensidade com mais de 200 participantes, fiquei em 12º lugar no desafio de resolução lógica de problemas. Prova real da capacidade de pensar rápido sob pressão.",
+        card4Title: "Google Data Analytics Professional",
+        card4Desc: "Formação aprofundada nas melhores práticas de dados da indústria: tratamento, estatística, visualização e resposta a problemas de negócios utilizando metodologias de padrão global.",
+        dashTitle: "Dashboards & Relatórios Interativos",
+        dashSub: "Experimente interagir com gráficos em tempo real, simulando painéis gerenciais no estilo Power BI e Looker Studio.",
+        filterAll: "Geral • Todos os Setores",
+        filterSales: "Otimização de Processos",
+        filterPerf: "Resolução de Gargalos",
+        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Tempo de Análise (Horas/Mês)",
+        chart2Title: "<i class='fa-solid fa-chart-pie'></i> Competências Aplicadas (%)",
+        toolsTitle: "Minhas Ferramentas Técnicas",
+        toolsSub: "As tecnologias que utilizo como alavanca para entregar soluções estruturadas para o negócio.",
+        toolExcelDesc: "Tabelas dinâmicas, PROCV/XLOOKUP, fórmulas avançadas e modelagem rápida de dados.",
+        toolBiDesc: "Criação de dashboards visuais interativos na nuvem com relatórios claros para gestores.",
+        toolPyDesc: "Tratamento de dados, automação de tarefas repetitivas, Pandas e desenvolvimento de scripts limpos.",
+        toolSqlDesc: "Consultas, JOINs, agregação e extração de insights de bancos de dados relacionais.",
+        contactTitle: "Vamos Resolver Problemas Juntos?",
+        contactSub: "Sua empresa precisa de alguém adaptável, com inglês fluente e foco em dados? Envie um e-mail abaixo!",
+        formNameLabel: "Seu Nome",
+        formEmailLabel: "Seu E-mail Corporativo ou Pessoal",
+        formMsgLabel: "Como posso ajudar sua equipe?",
+        formBtn: "Enviar Mensagem Direta",
+        footerText: "Desenvolvido com foco em lógica, dados e valor de negócio."
+      },
+      EN: {
+        navAbout: "About & Journey",
+        navDash: "Dashboards & Reports",
+        navTools: "Technical Tools",
+        navContact: "Contact",
+        heroBadge: "Available for Internship • Junior • Entry Level",
+        tooltipTitle: "Ready to add instant value!",
+        tooltipText: "Professional with international adaptability, fast logic skills, and a focus on solving end-to-end analytical problems.",
+        heroTitle: "Calebe Ferreira",
+        heroSubtitle: "Data & Analytics Problem Solver",
+        heroDesc: "More than just using specific tools, my focus is solving complex business challenges. I transform raw data into strategic intelligence, identifying bottlenecks and creating analytical efficiency for your company.",
+        btnAbout: "Explore My Journey",
+        btnContact: "Get in Touch",
+        aboutTitle: "My Journey & Core Strengths",
+        aboutSub: "A career path driven by real-world challenges, multicultural communication, and algorithmic resilience.",
+        card1Title: "Fluent English & Global Experience",
+        card1Desc: "Lived for over 5 years across Portugal and the UK. This experience gave me British-accented English fluency and natural ease for clear communication within diverse, international teams.",
+        card2Title: "Game Logic & Academic Excellence",
+        card2Desc: "Studied game development at a UK college and completed logic programming courses (Construct & C#). Consistently praised for algorithmic creativity and problem-solving since school abroad.",
+        card3Title: "12th Place • Uberhub Marathon",
+        card3Desc: "In a high-intensity logic competition against over 200 participants, I secured 12th place in problem resolution. A testament to rapid thinking under pressure.",
+        card4Title: "Google Data Analytics Professional",
+        card4Desc: "In-depth training in industry-standard data practices: cleaning, statistics, visualization, and answering critical business questions using globally recognized methodologies.",
+        dashTitle: "Interactive Dashboards & Reports",
+        dashSub: "Interact with real-time charts simulating management dashboards in Power BI and Looker Studio style.",
+        filterAll: "General • All Sectors",
+        filterSales: "Process Optimization",
+        filterPerf: "Bottleneck Resolution",
+        chart1Title: "<i class='fa-solid fa-chart-bar'></i> Analysis Time (Hours/Month)",
+        chart2Title: "<i class='fa-solid fa-chart-pie'></i> Applied Competencies (%)",
+        toolsTitle: "My Technical Toolkit",
+        toolsSub: "The technologies I leverage to deliver structured, high-value solutions for business.",
+        toolExcelDesc: "Pivot tables, VLOOKUP/XLOOKUP, advanced formulas, and rapid data modeling.",
+        toolBiDesc: "Building interactive cloud visual dashboards with clear executive reports.",
+        toolPyDesc: "Data wrangling, automation of repetitive tasks, Pandas, and clean script development.",
+        toolSqlDesc: "Queries, JOINs, aggregations, and extracting actionable insights from relational databases.",
+        contactTitle: "Let's Solve Problems Together?",
+        contactSub: "Looking for someone adaptable, fluent in English, and data-driven? Drop an email below!",
+        formNameLabel: "Your Name",
+        formEmailLabel: "Your Business or Personal Email",
+        formMsgLabel: "How can I help your team?",
+        formBtn: "Send Direct Message",
+        footerText: "Developed with a focus on logic, data, and business value."
+      }
+    };
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      sound.playSwitch();
+      currentLang = currentLang === 'PT' ? 'EN' : 'PT';
+      document.getElementById('lang-text').innerText = currentLang === 'PT' ? 'EN / PT' : 'PT / EN';
+
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
         }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            max-width: 1000px;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .hero h1 span {
-            background: linear-gradient(45deg, var(--primary), #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            transition: transform 0.3s;
-        }
-        .hero h1 span:hover {
-            transform: scale(1.05) rotate(-2deg);
-        }
-
-        .hero p {
-            font-size: clamp(1.1rem, 2vw, 1.4rem);
-            color: var(--text-muted);
-            max-width: 800px;
-            margin-bottom: 3.5rem;
-            line-height: 1.8;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 1.2rem 2.5rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-family: 'Space Grotesk', sans-serif;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            z-index: 1;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 0; height: 0;
-            background: rgba(255,255,255,0.2);
-            transition: all 0.5s ease;
-            border-radius: 50%;
-            z-index: -1;
-            transform: translate(-50%, -50%);
-        }
-
-        .btn:hover::before { 
-            width: 300%; 
-            height: 300%; 
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: #000;
-            border: none;
-            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.7);
-        }
-
-        .btn-secondary {
-            background: rgba(255,255,255,0.05);
-            color: var(--text-light);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(5px);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-5px) scale(1.05);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
-            background: rgba(0, 242, 254, 0.1);
-        }
-
-        section {
-            padding: 6rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-header h2 {
-            font-size: 3rem;
-            font-family: 'Space Grotesk', sans-serif;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #fff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            perspective: 1000px;
-        }
-
-        .card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 2.5rem;
-            backdrop-filter: blur(10px);
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            transform-style: preserve-3d;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 4px;
-            background: linear-gradient(to right, var(--primary), #a855f7);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.5s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
-            border-color: rgba(0, 242, 254, 0.5);
-            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0,242,254,0.15) inset;
-        }
-
-        .card:hover::before { transform: scaleX(1); }
-
-        .card i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            transition: transform 0.5s ease;
-        }
-
-        .card:hover i { transform: scale(1.3) rotate(15deg); text-shadow: 0 0 20px var(--primary); }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            transform: translateZ(20px);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            transform: translateZ(10px);
-        }
-
-        /* Destaque Google Course */
-        .google-card {
-            grid-column: 1 / -1; 
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-            background: linear-gradient(135deg, rgba(20,27,45,0.9), rgba(0, 242, 254, 0.15));
-            border-color: var(--primary);
-            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
-        }
-
-        .google-logo {
-            width: 100px; height: 100px;
-            background: #fff;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 0 30px rgba(255,255,255,0.2);
-            flex-shrink: 0;
-            font-size: 3.5rem;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .google-card:hover .google-logo { transform: rotate(360deg) scale(1.1); box-shadow: 0 0 50px rgba(255,255,255,0.5); }
-        .google-logo i { filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2)); }
-
-        /* DASHBOARDS INTERATIVOS */
-        .dashboard-container {
-            margin-top: 2rem;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 3rem;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s;
-        }
-        
-        .dashboard-container:hover {
-            border-color: rgba(255,255,255,0.3);
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 1rem;
-        }
-
-        .live-badge {
-            background: rgba(0,242,254,0.1); 
-            padding: 5px 15px; 
-            border-radius: 20px; 
-            border: 1px solid var(--primary); 
-            color: var(--primary); 
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            animation: pulse 2s infinite;
-        }
-
-        .live-badge::before {
-            content: '';
-            width: 8px; height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(0, 242, 254, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
-        }
-
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .chart-box {
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 16px;
-            padding: 1.5rem;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            cursor: crosshair;
-        }
-
-        .chart-box::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            box-shadow: 0 0 0 0 rgba(0,242,254,0);
-            transition: all 0.4s ease;
-            pointer-events: none;
-        }
-
-        .chart-box:hover {
-            transform: translateY(-5px) scale(1.02);
-            border-color: rgba(0,242,254,0.4);
-            background: rgba(0,0,0,0.6);
-        }
-        
-        .chart-box:hover::after {
-            box-shadow: 0 0 30px 0 rgba(0,242,254,0.15) inset;
-        }
-
-        .chart-box canvas { width: 100% !important; max-height: 280px; }
-
-        /* FERRAMENTAS TÉCNICAS */
-        .tools-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2.5rem;
-        }
-
-        .tool-item {
-            background: var(--surface
+      });
+    });
+  </script>
+</body>
+</html>
